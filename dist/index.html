@@ -246,7 +246,7 @@ footer > p { margin: 0; }
 
 .garden-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-art{background:var(--ink-soft)}.artist{background:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:4rem}.artist h2{font-size:clamp(2.5rem,4vw,4rem)}.philosophy h3{font-family:var(--serif);font-size:2.1rem;line-height:1.2;font-weight:400;margin:0 0 1.5rem}.philosophy p{color:var(--muted)}.motif-grid{display:grid;gap:.5rem;margin-top:2rem}.motif-grid h4{margin:0;font-size:1rem}.motif-grid p{margin:.5rem 0 1rem}.motif-grid>div{border-top:1px solid var(--line);padding-top:1rem}.experience-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.experience-card h3{margin-top:2.5rem}.experience-card{min-height:400px}.prepared-summary{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.875rem;background:var(--paper);padding:1rem;border-radius:1rem;text-align:left}.site-nav,.button,.card-action,.wordmark,.credibility-row,.footer-note,.booking-path li,.privacy-note,.visual-caption span,.card-number,.lang-button{font-size:.875rem}.eyebrow,.story-strip span,.step-heading>span{font-size:.875rem}.experience-card p,.step-heading p,.field>span{font-size:1rem}.reveal{opacity:1;transform:none}.lang-button.active{background:var(--gold);color:var(--ink)}.site-header.scrolled .lang-button.active{color:var(--ink)}a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}.hero-art{min-height:610px}@media(max-width:1100px){.experience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.artist{gap:2rem}}@media(max-width:700px){.artist{grid-template-columns:1fr}.experience-grid{grid-template-columns:1fr}.hero-art{min-height:480px}.site-nav{font-size:1rem}.experience-card{min-height:320px}.hero h1{font-size:clamp(1.5rem,6vw,2.5rem)}}
 
-.direct-contact{margin-top:2rem;font-size:1rem}.direct-contact a{display:inline-block;margin-top:.5rem;overflow-wrap:anywhere}.form-honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#form-status{color:#9b391b;font-size:1rem}.button:disabled{opacity:.65;cursor:wait;transform:none}.booking-panel .field-grid{gap:1rem}.booking-panel .step-heading h3{font-size:clamp(2rem,3vw,2.6rem)}
+.direct-contact{margin-top:2rem;font-size:1rem}.direct-contact a{display:inline-block;margin-top:.5rem;overflow-wrap:anywhere}.form-honeypot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#form-status{color:var(--muted);font-size:1rem}#form-status:empty{display:none}#email-fallback{margin-top:.5rem}.button:disabled{opacity:.65;cursor:wait;transform:none}.booking-panel .field-grid{gap:1rem}.booking-panel .step-heading h3{font-size:clamp(2rem,3vw,2.6rem)}
 
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23183936'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e5b968' stroke-width='2'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-size='11' fill='white'%3EIG%3C/text%3E%3C/svg%3E">
@@ -345,6 +345,7 @@ footer > p { margin: 0; }
             <label class="field field-wide"><span data-i18n="labelDetails">Your message *</span><textarea name="details" rows="4" required maxlength="5000" placeholder="What would you like to create or improve in your garden?" data-i18n-placeholder="placeholderDetails" aria-describedby="details-error"></textarea><small class="field-error" id="details-error"></small></label>
           </div>
           <p id="form-status" role="status" aria-live="polite"></p>
+          <a id="email-fallback" class="button button-ghost hidden" href="mailto:immaculategardensllc@gmail.com" data-i18n="emailFallbackAction">Send inquiry by email</a>
           <div class="form-actions"><button class="button button-primary" type="submit" id="submit-button" data-i18n="prepare">Send inquiry</button></div>
         </form>
         <div class="booking-success hidden" id="booking-success" role="status" tabindex="-1">
@@ -466,8 +467,8 @@ const translations = {
     "serviceGeneral": "Aún no estoy seguro",
     "sending": "Enviando…",
     "emailAlternative": "¿Prefieres escribir por correo?",
-    "sendError": "No pudimos enviar tu consulta. Tus datos siguen aquí: vuelve a intentarlo o escríbenos directamente.",
-    "setupError": "El envío de correo está en proceso de configuración. Contacta directamente a Immaculate Gardens con el enlace de correo que aparece abajo.",
+    "emailFallbackPrompt": "Para completar tu consulta, puedes enviárnosla directamente por correo electrónico. Tus datos siguen aquí.",
+    "emailFallbackAction": "Enviar consulta por correo",
     "requiredNote": "Solo necesitamos tu nombre, correo y un breve mensaje para comenzar.",
     "contactTitle": "Contactar a Immaculate Gardens"
   },
@@ -572,8 +573,8 @@ const translations = {
     "serviceGeneral": "I’m not sure yet",
     "sending": "Sending…",
     "emailAlternative": "Prefer email?",
-    "sendError": "We couldn’t submit your inquiry. Your details are still here—please try again or email us directly.",
-    "setupError": "Email delivery is being set up. Please contact Immaculate Gardens directly using the email link below.",
+    "emailFallbackPrompt": "To complete your inquiry, you can send it directly by email. Your details are still here.",
+    "emailFallbackAction": "Send inquiry by email",
     "requiredNote": "Name, email, and a short message are all we need to start.",
     "contactTitle": "Contact Immaculate Gardens"
   }
@@ -585,6 +586,7 @@ let statusKey = '';
 const form = document.querySelector('#booking-form');
 const submitButton = document.querySelector('#submit-button');
 const status = document.querySelector('#form-status');
+const emailFallback = document.querySelector('#email-fallback');
 const success = document.querySelector('#booking-success');
 const serviceNames = {performance:'Garden Consultation',workshop:'Garden Design',cultural:'Signature Garden Commission',other:'Garden Stewardship',general:'Not sure yet'};
 function t(key){return translations[language][key] || key;}
@@ -596,7 +598,7 @@ function setLanguage(lang){
  document.querySelectorAll('.lang-button').forEach(button=>{const active=button.dataset.lang===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  document.querySelectorAll('[data-error-key]').forEach(el=>el.textContent=t(el.dataset.errorKey));
  submitButton.textContent=t(submitting?'sending':'prepare');
- status.textContent=statusKey?t(statusKey):'';
+ renderFormStatus();
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
 }
@@ -615,6 +617,19 @@ document.querySelectorAll('.experience-card').forEach(card=>card.querySelector('
  form.elements.service.value=card.dataset.service;
  document.querySelector('#contratacion').scrollIntoView({behavior:'smooth'});form.elements.name.focus({preventScroll:true});
 }));
+function renderFormStatus(){
+ status.textContent=statusKey?t(statusKey):'';
+ emailFallback.classList.toggle('hidden',statusKey!=='emailFallbackPrompt');
+}
+function updateEmailFallback(){
+ const service=form.elements.service.selectedOptions[0]?.textContent||'';
+ const lines=language==='es'?['Nombre: ','Correo: ','Servicio: ','Lugar: ','Mensaje: ']:['Name: ','Email: ','Service: ','Location: ','Message: '];
+ const values=[form.elements.name.value.trim(),form.elements.email.value.trim(),service,form.elements.location.value.trim(),form.elements.details.value.trim()];
+ const subject=language==='es'?'Nueva consulta de jardín — Immaculate Gardens':'New garden inquiry — Immaculate Gardens';
+ const body=lines.map((label,i)=>label+values[i]).join('\r\n');
+ emailFallback.href='mailto:immaculategardensllc@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+emailFallback.addEventListener('click',updateEmailFallback);
 function clearError(field){field.classList.remove('invalid');field.removeAttribute('aria-invalid');const error=field.parentElement.querySelector('.field-error');if(error){error.textContent='';delete error.dataset.errorKey;}}
 form.querySelectorAll('[required]').forEach(field=>field.addEventListener('input',()=>clearError(field)));
 function validate(){let first;
@@ -625,19 +640,29 @@ function validate(){let first;
 form.addEventListener('submit',async event=>{
  event.preventDefault();if(submitting||!validate())return;
  if(form.elements._honey.value)return;
- submitting=true;statusKey='';status.textContent='';submitButton.disabled=true;submitButton.textContent=t('sending');form.setAttribute('aria-busy','true');
+ submitting=true;statusKey='';renderFormStatus();submitButton.disabled=true;submitButton.textContent=t('sending');form.setAttribute('aria-busy','true');
  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),service:serviceNames[form.elements.service.value],location:form.elements.location.value.trim(),message:form.elements.details.value.trim(),_replyto:form.elements.email.value.trim(),_subject:'New garden inquiry — Immaculate Gardens',_captcha:'false',_template:'table',_honey:''};
- const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),25000);
+ const controller=new AbortController();
+ const startedAt=Date.now();
+ const timeout=setTimeout(()=>controller.abort(),60000);
+ let httpStatus=null,stage='request',failureType='network';
  try{
   const response=await fetch('https://formsubmit.co/ajax/immaculategardensllc@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+  httpStatus=response.status;stage='response';failureType='invalid-response';
   const result=await response.json();
-  if(/activat|confirm.*email/i.test(result.message||'')){statusKey='setupError';throw new Error('Activation required');}
-  if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Submission rejected');
+  if(!response.ok||!(result?.success===true||result?.success==='true')){
+   failureType=/activat|confirm.*email/i.test(String(result?.message||''))?'activation-required':'submission-rejected';
+   throw new Error('Submission not confirmed');
+  }
   form.classList.add('hidden');success.classList.remove('hidden');success.focus();form.reset();
- }catch(error){statusKey=statusKey||'sendError';status.textContent=t(statusKey);}
+ }catch(error){
+  if(controller.signal.aborted||error?.name==='AbortError')failureType='timeout';
+  console.warn('[Immaculate Gardens] Inquiry delivery not confirmed',{type:failureType,stage,httpStatus,elapsedMs:Date.now()-startedAt});
+  statusKey='emailFallbackPrompt';updateEmailFallback();renderFormStatus();
+ }
  finally{clearTimeout(timeout);submitting=false;submitButton.disabled=false;submitButton.textContent=t('prepare');form.removeAttribute('aria-busy');}
 });
-document.querySelector('#new-request').addEventListener('click',()=>{success.classList.add('hidden');form.classList.remove('hidden');statusKey='';status.textContent='';form.elements.name.focus();});
+document.querySelector('#new-request').addEventListener('click',()=>{success.classList.add('hidden');form.classList.remove('hidden');statusKey='';renderFormStatus();form.elements.name.focus();});
 document.querySelector('#year').textContent=new Date().getFullYear();setLanguage('en');
 
 </script>
