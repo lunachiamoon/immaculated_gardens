@@ -1,6 +1,6 @@
 # Immaculate Gardens
 
-Client-facing bilingual website for Saul Emanuel Urias Rodriguez, Japanese Garden Artist & Designer serving the Portland, Oregon metro area.
+Client-facing bilingual website for Saul Emanuel Urias Rodriguez, Garden Artist & Designer serving the Portland, Oregon metro area.
 
 ## Contents
 
