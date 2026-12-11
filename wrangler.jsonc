@@ -10,6 +10,10 @@
     {
       "pattern": "immaculategardensart.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.immaculategardensart.com",
+      "custom_domain": true
     }
   ]
 }
