@@ -9,7 +9,7 @@ Client-facing bilingual website for Saul Emanuel Urias Rodriguez, Garden Artist 
 - English and Spanish text
 - One-page inquiry form with direct email delivery
 
-The inquiry form submits through FormSubmit to `immaculategardensllc@gmail.com`. The recipient must activate FormSubmit using its one-time inbox confirmation after the first submission before delivery is enabled. The form preserves input on errors, prevents duplicate submissions, and provides a direct email link as a fallback. Name, email, and message are required; service and location are optional. Submission behavior was tested with mocked responses; actual inbox delivery requires recipient activation and a live submission. The garden image is an illustrative generated study, not a photograph of Saul's work.
+The inquiry form submits through FormSubmit to `immaculategardensllc@gmail.com`. The recipient must activate FormSubmit using its one-time inbox confirmation after the first submission before delivery is enabled. The form uses a native browser POST to FormSubmit, with client-side validation and a duplicate-submit guard. On a successful provider redirect it shows a bilingual thank-you message on the website. If the provider fails, its response page may be displayed; the direct email link remains available on the website. Name, email, and message are required; service and location are optional. Actual inbox delivery requires recipient activation and a live submission; this native submission path has not yet been verified end to end. The garden image is an illustrative generated study, not a photograph of Saul's work.
 
 ## Run locally
 
