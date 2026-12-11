@@ -99,6 +99,11 @@ const translations = {
     "labelService": "¿Qué te interesa?",
     "serviceGeneral": "Aún no estoy seguro",
     "sending": "Enviando…",
+    "inquiryOffline": "Por ahora, escríbenos directamente por correo electrónico.",
+    "emailInquiry": "Enviar consulta por correo",
+    "inquiryVerify": "Completa la verificación para enviar tu consulta.",
+    "inquiryRetry": "Tu consulta sigue aquí. Puedes volver a intentarlo o enviarla por correo.",
+    "inquiryRate": "Inténtalo en un minuto o escríbenos por correo.",
     "emailAlternative": "¿Prefieres escribir por correo?",
     "requiredNote": "Solo necesitamos tu nombre, correo y un breve mensaje para comenzar.",
     "contactTitle": "Contactar a Immaculate Gardens"
@@ -203,6 +208,11 @@ const translations = {
     "labelService": "What are you interested in?",
     "serviceGeneral": "I’m not sure yet",
     "sending": "Sending…",
+    "inquiryOffline": "For now, please contact us directly by email.",
+    "emailInquiry": "Email your inquiry",
+    "inquiryVerify": "Complete the verification to send your inquiry.",
+    "inquiryRetry": "Your inquiry is still here. You can try again or send it by email.",
+    "inquiryRate": "Please try again in a minute or contact us by email.",
     "emailAlternative": "Prefer email?",
     "requiredNote": "Name, email, and a short message are all we need to start.",
     "contactTitle": "Contact Immaculate Gardens"
@@ -211,9 +221,12 @@ const translations = {
 
 let language = 'en';
 let submitting = false;
+let inquiryReady=false, token='', widgetId=null, statusKey='inquiryOffline', requestId='', lastPayload='';
 
 const form = document.querySelector('#booking-form');
 const submitButton = document.querySelector('#submit-button');
+const status=document.querySelector('#form-status');
+const emailLink=document.querySelector('#inquiry-email');
 
 const success = document.querySelector('#booking-success');
 const serviceNames = {performance:'Garden Consultation',workshop:'Garden Design',cultural:'Signature Garden Commission',other:'Garden Stewardship',general:'Not sure yet'};
@@ -225,7 +238,7 @@ function setLanguage(lang){
  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
  document.querySelectorAll('.lang-button').forEach(button=>{const active=button.dataset.lang===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  document.querySelectorAll('[data-error-key]').forEach(el=>el.textContent=t(el.dataset.errorKey));
- submitButton.textContent=t(submitting?'sending':'prepare');
+ updateInquiryUI();
 
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
@@ -252,39 +265,75 @@ function validate(){let first;
  if(key){field.classList.add('invalid');field.setAttribute('aria-invalid','true');const error=field.parentElement.querySelector('.field-error');error.dataset.errorKey=key;error.textContent=t(key);first=first||field;}});
  if(first)first.focus();return !first;
 }
-// Native HTML submission avoids AJAX/CORS preflight and client-side fetch timeouts.
-function returnUrl(){
- const host=location.hostname==='www.immaculategardensart.com'?'www.immaculategardensart.com':'immaculategardensart.com';
- return 'https://'+host+'/?inquiry=sent&lang='+language+'#contratacion';
+function updateInquiryUI(){
+ status.textContent=statusKey?t(statusKey):'';
+ emailLink.classList.toggle('hidden',!statusKey||statusKey==='inquiryVerify');
+ submitButton.disabled=submitting||!inquiryReady||!token;
+ submitButton.textContent=t(submitting?'sending':'prepare');
 }
-function resetSubmitting(){
- submitting=false;submitButton.disabled=false;submitButton.textContent=t('prepare');form.removeAttribute('aria-busy');
+function emailDraft(){
+ const values=[form.elements.name.value,form.elements.email.value,form.elements.service.selectedOptions[0]?.textContent||'',form.elements.location.value,form.elements.details.value];
+ const labels=language==='es'?['Nombre','Correo','Servicio','Lugar','Mensaje']:['Name','Email','Service','Location','Message'];
+ emailLink.href='mailto:immaculategardensllc@gmail.com?subject='+encodeURIComponent('Garden inquiry — Immaculate Gardens')+'&body='+encodeURIComponent(labels.map((label,i)=>label+': '+values[i]).join('\r\n'));
 }
-form.addEventListener('submit',event=>{
- if(submitting||!validate()||form.elements._honey.value){event.preventDefault();return;}
- form.elements._next.value=returnUrl();
- submitting=true;submitButton.disabled=true;submitButton.textContent=t('sending');form.setAttribute('aria-busy','true');
- // Do not preventDefault: the browser posts the form to FormSubmit itself.
+emailLink.addEventListener('click',emailDraft);
+function verificationLost(){
+ token='';
+ if(!submitting && inquiryReady && !statusKey)statusKey='inquiryVerify';
+ updateInquiryUI();
+}
+async function initInquiry(){
+ try{
+  const response=await fetch('/api/inquiry-config',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(!response.ok)throw Error('config');
+  const config=await response.json();
+  if(!config.enabled||typeof config.siteKey!=='string')return;
+  const script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async=true;
+  await new Promise((resolve,reject)=>{
+   const timer=setTimeout(()=>reject(Error('widget timeout')),12000);
+   script.onload=()=>{clearTimeout(timer);resolve();};
+   script.onerror=()=>{clearTimeout(timer);reject(Error('widget unavailable'));};
+   document.head.append(script);
+  });
+  inquiryReady=true;statusKey='inquiryVerify';
+  widgetId=window.turnstile.render('#inquiry-verification',{
+   sitekey:config.siteKey,action:'inquiry',appearance:'interaction-only',
+   callback:value=>{token=value;if(statusKey==='inquiryVerify')statusKey='';updateInquiryUI();},
+   'expired-callback':verificationLost,
+   'timeout-callback':verificationLost,
+   'error-callback':()=>{token='';statusKey='inquiryRetry';updateInquiryUI();}
+  });
+ }catch(error){inquiryReady=false;token='';statusKey='inquiryOffline';}
+ updateInquiryUI();
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(submitting||!inquiryReady||!token||!validate()||form.elements._honey.value)return;
+ const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),service:form.elements.service.value,location:form.elements.location.value.trim(),message:form.elements.details.value.trim(),honey:''};
+ const signature=JSON.stringify(payload);
+ if(signature!==lastPayload||!requestId){requestId=crypto.randomUUID();lastPayload=signature;}
+ submitting=true;statusKey='';form.setAttribute('aria-busy','true');updateInquiryUI();
+ try{
+  const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,token,id:requestId}),signal:AbortSignal.timeout(35000)});
+  const result=await response.json();
+  if(!response.ok||result.ok!==true){
+   statusKey=response.status===429?'inquiryRate':'inquiryRetry';
+   return;
+  }
+  form.classList.add('hidden');success.classList.remove('hidden');form.reset();requestId='';lastPayload='';success.focus();
+ }catch(error){statusKey='inquiryRetry';}
+ finally{
+  submitting=false;token='';form.removeAttribute('aria-busy');
+  if(widgetId!==null){try{window.turnstile.reset(widgetId);}catch(error){inquiryReady=false;statusKey='inquiryOffline';}}
+  if(!statusKey)statusKey='inquiryVerify';
+  updateInquiryUI();
+ }
 });
-form.addEventListener('formdata',event=>{
- const data=event.formData;
- data.set('service',serviceNames[form.elements.service.value]||serviceNames.general);
- data.set('name',form.elements.name.value.trim());
- data.set('email',form.elements.email.value.trim());
- data.set('_replyto',form.elements.email.value.trim());
- data.set('location',form.elements.location.value.trim());
- data.delete('details');
- data.set('message',form.elements.details.value.trim());
+document.querySelector('#new-request').addEventListener('click',()=>{
+ success.classList.add('hidden');form.classList.remove('hidden');updateInquiryUI();form.elements.name.focus();
 });
-window.addEventListener('pageshow',resetSubmitting);
-document.querySelector('#new-request').addEventListener('click',()=>{success.classList.add('hidden');form.classList.remove('hidden');resetSubmitting();form.elements.name.focus();});
 document.querySelector('#year').textContent=new Date().getFullYear();
-const returned=new URL(location.href);
-const receipt=returned.searchParams.get('inquiry')==='sent';
-setLanguage(receipt&&returned.searchParams.get('lang')==='es'?'es':'en');
-if(receipt){
- form.classList.add('hidden');success.classList.remove('hidden');form.reset();
- returned.searchParams.delete('inquiry');returned.searchParams.delete('lang');
- history.replaceState(history.state,'',returned.pathname+returned.search+returned.hash);
- success.focus({preventScroll:true});
-}
+setLanguage('en');
+initInquiry();

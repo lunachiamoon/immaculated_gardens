@@ -89,12 +89,8 @@
         <div class="direct-contact"><span data-i18n="emailAlternative">Prefer email?</span><br><a href="mailto:immaculategardensllc@gmail.com">immaculategardensllc@gmail.com</a></div>
       </div>
       <div class="booking-panel reveal">
-        <form id="booking-form" action="https://formsubmit.co/immaculategardensllc@gmail.com" method="POST" novalidate>
+        <form id="booking-form" action="/api/inquiry" method="POST" novalidate>
           <div class="step-heading"><h3 data-i18n="formTitle">Let’s talk about your garden.</h3><p data-i18n="requiredNote">Name, email, and a short message are all we need to start.</p></div>
-          <input type="hidden" name="_subject" value="New garden inquiry — Immaculate Gardens">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://immaculategardensart.com/?inquiry=sent&amp;lang=en#contratacion">
           <div class="form-honeypot" aria-hidden="true"><label>Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
           <div class="field-grid">
             <label class="field"><span data-i18n="labelName">Your name *</span><input name="name" type="text" autocomplete="name" required maxlength="120" placeholder="First and last name" data-i18n-placeholder="placeholderName" aria-describedby="name-error"><small class="field-error" id="name-error"></small></label>
@@ -103,7 +99,10 @@
             <label class="field field-wide"><span data-i18n="labelLocation">City or neighborhood (optional)</span><input name="location" type="text" autocomplete="address-level2" maxlength="200" placeholder="Portland, Oregon" data-i18n-placeholder="placeholderLocation"></label>
             <label class="field field-wide"><span data-i18n="labelDetails">Your message *</span><textarea name="details" rows="4" required maxlength="5000" placeholder="What would you like to create or improve in your garden?" data-i18n-placeholder="placeholderDetails" aria-describedby="details-error"></textarea><small class="field-error" id="details-error"></small></label>
           </div>
-          <div class="form-actions"><button class="button button-primary" type="submit" id="submit-button" data-i18n="prepare">Send inquiry</button></div>
+          <div id="inquiry-verification"></div>
+          <p id="form-status" role="status" aria-live="polite" data-i18n="inquiryOffline">For now, please contact us directly by email.</p>
+          <a id="inquiry-email" href="mailto:immaculategardensllc@gmail.com" class="button button-ghost" data-i18n="emailInquiry">Email your inquiry</a>
+          <div class="form-actions"><button class="button button-primary" type="submit" id="submit-button" data-i18n="prepare" disabled>Send inquiry</button></div>
         </form>
         <div class="booking-success hidden" id="booking-success" role="status" tabindex="-1">
           <div class="success-icon" aria-hidden="true">✓</div><p class="eyebrow" data-i18n="successEyebrow">Thank you</p><h3 data-i18n="successTitle">Your inquiry has been submitted.</h3><p data-i18n="successText">Immaculate Gardens will follow up using the email address you provided.</p><div class="success-actions"><button class="button button-ghost" type="button" id="new-request" data-i18n="newRequest">Send another inquiry</button></div>

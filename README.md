@@ -9,7 +9,7 @@ Client-facing bilingual website for Saul Emanuel Urias Rodriguez, Garden Artist 
 - English and Spanish text
 - One-page inquiry form with direct email delivery
 
-The inquiry form submits through FormSubmit to `immaculategardensllc@gmail.com`. The recipient must activate FormSubmit using its one-time inbox confirmation after the first submission before delivery is enabled. The form uses a native browser POST to FormSubmit, with client-side validation and a duplicate-submit guard. On a successful provider redirect it shows a bilingual thank-you message on the website. If the provider fails, its response page may be displayed; the direct email link remains available on the website. Name, email, and message are required; service and location are optional. Actual inbox delivery requires recipient activation and a live submission; this native submission path has not yet been verified end to end. The garden image is an illustrative generated study, not a photograph of Saul's work.
+The inquiry form uses a same-origin Cloudflare Worker API with Turnstile verification and Resend email delivery to `immaculategardensllc@gmail.com`. It remains disabled until the runtime settings are configured and explicitly enabled. See [Email setup](docs/EMAIL-SETUP.md). The garden image is an illustrative generated study, not a photograph of Saul's work.
 
 ## Run locally
 
@@ -29,4 +29,4 @@ python3 scripts/build.py
 
 The build writes `dist/index.html` with inline CSS and JavaScript, copies the garden image to `dist/`, and writes `immaculate-gardens-saul.html` with the image embedded for a portable single-file version.
 
-Publish `dist/` with any static website host. The repository contains no credentials or hosting account configuration.
+Cloudflare Workers deploys the static output and `src/worker.js` together via `wrangler.jsonc`. Static-only local hosting keeps email submission disabled. The repository contains no API credentials.
