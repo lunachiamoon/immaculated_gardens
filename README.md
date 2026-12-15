@@ -1,6 +1,6 @@
 # Immaculate Gardens
 
-Client-facing bilingual website for Saul Emanuel Urias Rodriguez, Garden Artist & Designer serving the Portland, Oregon metro area.
+Client-facing bilingual website for Saul Urias, Garden Artist & Designer serving the Portland, Oregon metro area.
 
 ## Contents
 
@@ -9,7 +9,7 @@ Client-facing bilingual website for Saul Emanuel Urias Rodriguez, Garden Artist 
 - English and Spanish text
 - One-page inquiry form with direct email delivery
 
-The inquiry form uses a same-origin Cloudflare Worker API with Turnstile verification and Resend email delivery to `immaculategardensllc@gmail.com`. It remains disabled until the runtime settings are configured and explicitly enabled. See [Email setup](docs/EMAIL-SETUP.md). The garden image is an illustrative generated study, not a photograph of Saul's work.
+The inquiry form uses a same-origin Cloudflare Worker API with Turnstile verification and Resend email delivery to `immaculategardensart@gmail.com`. It remains disabled until the runtime settings are configured and explicitly enabled. See [Email setup](docs/EMAIL-SETUP.md). The garden image is an illustrative generated study, not a photograph of Saul's work.
 
 ## Run locally
 

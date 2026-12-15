@@ -18,7 +18,7 @@ const translations = {
     "visualTitle": "Piedra, espacio y la quietud de la naturaleza",
     "storyQuote": "Un jardín es una composición viva: formada por piedra, plantas, agua y tiempo.",
     "storyLabel": "Immaculate Gardens",
-    "storyText": "Saul Emanuel Urias Rodriguez · Artista y diseñador de jardines",
+    "storyText": "Saul Urias · Artista y diseñador de jardines",
     "expEyebrow": "Servicios de jardín",
     "expTitle": "De la primera idea a una obra de arte viva.",
     "expIntro": "Un recorrido cuidadoso desde la consulta y el diseño hasta un jardín de autor por encargo y su cuidado artístico continuo.",
@@ -80,7 +80,7 @@ const translations = {
     "service4Title": "Cuidado Artístico del Jardín",
     "service4Text": "Preserva la intención del jardín mediante poda artística, refinamiento estacional, formación a largo plazo y dirección artística continua.",
     "artistEyebrow": "El artista",
-    "artistTitle": "Saul Emanuel Urias Rodriguez",
+    "artistTitle": "Saul Urias",
     "artistText": "Artista paisajista establecido en el área metropolitana de Portland, Oregón, Saul está construyendo Immaculate Gardens alrededor del arte de crear jardines: entornos contemplativos, trabajo artesanal cuidado y una relación duradera con el paisaje.",
     "philosophyTitle": "Un enfoque artístico del jardín.",
     "philosophyText": "Las tradiciones del diseño de jardines ofrecen un lenguaje de equilibrio, espacio y cambio estacional. Immaculate Gardens pone ese lenguaje en diálogo con cada entorno, creando lugares para la contemplación y la restauración.",
@@ -127,7 +127,7 @@ const translations = {
     "visualTitle": "Stone, space, and the quiet of nature",
     "storyQuote": "A garden is a living composition—shaped by stone, planting, water, and time.",
     "storyLabel": "Immaculate Gardens",
-    "storyText": "Saul Emanuel Urias Rodriguez · Garden Artist & Designer",
+    "storyText": "Saul Urias · Garden Artist & Designer",
     "expEyebrow": "Garden services",
     "expTitle": "From the first idea to a living work of art.",
     "expIntro": "A thoughtful path from consultation and design to a signature garden commission and ongoing artistic care.",
@@ -189,7 +189,7 @@ const translations = {
     "service4Title": "Garden Stewardship",
     "service4Text": "Preserve the garden’s intention through artistic pruning, seasonal refinement, long-term shaping, and ongoing artistic direction.",
     "artistEyebrow": "The artist",
-    "artistTitle": "Saul Emanuel Urias Rodriguez",
+    "artistTitle": "Saul Urias",
     "artistText": "An established landscape artist serving the Portland, Oregon metro area, Saul is building Immaculate Gardens around the art of garden making: contemplative environments, considered craftsmanship, and a lasting relationship with the landscape.",
     "philosophyTitle": "An artistic approach to the garden.",
     "philosophyText": "Garden design traditions offer a language of balance, space, and seasonal change. Immaculate Gardens brings that language into dialogue with each setting, creating places for contemplation and restoration.",
@@ -274,7 +274,7 @@ function updateInquiryUI(){
 function emailDraft(){
  const values=[form.elements.name.value,form.elements.email.value,form.elements.service.selectedOptions[0]?.textContent||'',form.elements.location.value,form.elements.details.value];
  const labels=language==='es'?['Nombre','Correo','Servicio','Lugar','Mensaje']:['Name','Email','Service','Location','Message'];
- emailLink.href='mailto:immaculategardensllc@gmail.com?subject='+encodeURIComponent('Garden inquiry — Immaculate Gardens')+'&body='+encodeURIComponent(labels.map((label,i)=>label+': '+values[i]).join('\r\n'));
+ emailLink.href='mailto:immaculategardensart@gmail.com?subject='+encodeURIComponent('Garden inquiry — Immaculate Gardens')+'&body='+encodeURIComponent(labels.map((label,i)=>label+': '+values[i]).join('\r\n'));
 }
 emailLink.addEventListener('click',emailDraft);
 function verificationLost(){

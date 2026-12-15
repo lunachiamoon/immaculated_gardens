@@ -104,7 +104,7 @@ export default {
    stage='resend_request';
    const sent=await upstream('https://api.resend.com/emails',{
     method:'POST',headers:{Authorization:'Bearer '+env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'inquiry/'+data.id+'/'+hash},
-    body:JSON.stringify({from:'Immaculate Gardens <inquiries@notify.immaculategardensart.com>',to:['immaculategardensllc@gmail.com'],reply_to:email,subject:'New garden inquiry — Immaculate Gardens',text:content})
+    body:JSON.stringify({from:'Immaculate Gardens <inquiries@notify.immaculategardensart.com>',to:['immaculategardensart@gmail.com'],reply_to:email,subject:'New garden inquiry — Immaculate Gardens',text:content})
    },15000);
    stage='resend_result';
    if(!sent.response.ok||typeof sent.body?.id!=='string'||!sent.body.id){

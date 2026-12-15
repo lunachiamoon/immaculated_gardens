@@ -2,7 +2,7 @@
 
 FormSubmit is no longer used. The existing Cloudflare Worker serves the static site plus /api/inquiry-config and /api/inquiry. Until all settings below exist and INQUIRY_ENABLED is true, the form remains disabled with a direct email link.
 
-1. Create or sign into Resend. Add the sending domain **notify.immaculategardensart.com** at https://resend.com/domains. In Cloudflare DNS add the exact sending verification records Resend provides, including DKIM and SPF/return-path MX. Do not alter existing apex/WWW records or mail records for other hostnames. Verify the subdomain in Resend. Sender: inquiries@notify.immaculategardensart.com. Recipient: immaculategardensllc@gmail.com. Create a sending-only API key restricted to the verified subdomain where supported.
+1. Create or sign into Resend. Add the sending domain **notify.immaculategardensart.com** at https://resend.com/domains. In Cloudflare DNS add the exact sending verification records Resend provides, including DKIM and SPF/return-path MX. Do not alter existing apex/WWW records or mail records for other hostnames. Verify the subdomain in Resend. Sender: inquiries@notify.immaculategardensart.com. Recipient: immaculategardensart@gmail.com. Create a sending-only API key restricted to the verified subdomain where supported.
 2. In Cloudflare Turnstile create a Managed widget, hostnames immaculategardensart.com and www.immaculategardensart.com. Copy the site key and secret key. Do not use testing keys in production.
 3. In Workers & Pages > icy-bush-0311 > Settings > Variables and Secrets, add runtime settings (not Builds settings):
    - RESEND_API_KEY: Secret
