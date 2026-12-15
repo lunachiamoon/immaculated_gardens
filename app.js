@@ -287,12 +287,38 @@ function verificationLost(){
  if(!submitting && inquiryReady && !statusKey)statusKey='inquiryVerify';
  updateInquiryUI();
 }
-async function initInquiry(){
+// Use AbortController instead of AbortSignal.timeout for older Safari versions.
+async function inquiryFetch(url,options,timeout){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeout);
  try{
-  const response=await fetch('/api/inquiry-config',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  const response=await fetch(url,{...options,signal:controller.signal});
+  const body=await response.json();
+  return {response,body};
+ }finally{clearTimeout(timer);}
+}
+// Preserve cryptographically random UUID v4 identifiers on older browsers.
+function inquiryUUID(){
+ if(typeof crypto.randomUUID==='function')return crypto.randomUUID();
+ const bytes=crypto.getRandomValues(new Uint8Array(16));
+ bytes[6]=(bytes[6]&15)|64;
+ bytes[8]=(bytes[8]&63)|128;
+ const hex=Array.from(bytes,b=>('0'+b.toString(16)).slice(-2)).join('');
+ return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
+function logInquiryFailure(stage,error){
+ // Only log a fixed stage and a recognized error name, never form data or tokens.
+ const known=['Error','TypeError','AbortError','TimeoutError','SyntaxError','NotSupportedError','SecurityError','ReferenceError'];
+ console.warn('inquiry_client_failed',{stage,errorName:known.includes(error?.name)?error.name:'UnknownError'});
+}
+async function initInquiry(){
+ let stage='configuration_request';
+ try{
+  const {response,body:config}=await inquiryFetch('/api/inquiry-config',{cache:'no-store'},10000);
   if(!response.ok)throw Error('config');
-  const config=await response.json();
-  if(!config.enabled||typeof config.siteKey!=='string'){statusKey='inquiryOffline';updateInquiryUI();return;}
+  stage='configuration_response';
+  if(!config||!config.enabled||typeof config.siteKey!=='string'){console.warn('inquiry_client_unavailable',{stage});statusKey='inquiryOffline';updateInquiryUI();return;}
+  stage='turnstile_script';
   const script=document.createElement('script');
   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   script.async=true;
@@ -302,15 +328,16 @@ async function initInquiry(){
    script.onerror=()=>{clearTimeout(timer);reject(Error('widget unavailable'));};
    document.head.append(script);
   });
+  stage='turnstile_render';
   inquiryReady=true;statusKey='inquiryVerify';
   widgetId=window.turnstile.render('#inquiry-verification',{
    sitekey:config.siteKey,action:'inquiry',appearance:'interaction-only',
    callback:value=>{token=value;if(['inquiryVerify','inquiryVerificationFailed','inquiryLoading'].includes(statusKey))statusKey='';updateInquiryUI();},
    'expired-callback':verificationLost,
    'timeout-callback':verificationLost,
-   'error-callback':()=>{token='';if(!submitting&&!['inquiryRetry','inquiryRate'].includes(statusKey))statusKey='inquiryVerificationFailed';updateInquiryUI();}
+   'error-callback':code=>{console.warn('inquiry_client_verification_failed',{code:typeof code==='string'&&/^\d{6}$/.test(code)?code:'unknown'});token='';if(!submitting&&!['inquiryRetry','inquiryRate'].includes(statusKey))statusKey='inquiryVerificationFailed';updateInquiryUI();}
   });
- }catch(error){inquiryReady=false;token='';statusKey='inquiryOffline';}
+ }catch(error){logInquiryFailure(stage,error);inquiryReady=false;token='';statusKey='inquiryOffline';}
  updateInquiryUI();
 }
 form.addEventListener('submit',async event=>{
@@ -318,17 +345,16 @@ form.addEventListener('submit',async event=>{
  if(submitting||!inquiryReady||!token||!validate()||form.elements._honey.value)return;
  const payload={name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),service:form.elements.service.value,location:form.elements.location.value.trim(),message:form.elements.details.value.trim(),honey:''};
  const signature=JSON.stringify(payload);
- if(signature!==lastPayload||!requestId){requestId=crypto.randomUUID();lastPayload=signature;}
+ try{if(signature!==lastPayload||!requestId){requestId=inquiryUUID();lastPayload=signature;}}catch(error){logInquiryFailure('request_id',error);statusKey='inquiryRetry';updateInquiryUI();return;}
  submitting=true;statusKey='';form.setAttribute('aria-busy','true');updateInquiryUI();
  try{
-  const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,token,id:requestId}),signal:AbortSignal.timeout(35000)});
-  const result=await response.json();
+  const {response,body:result}=await inquiryFetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,token,id:requestId})},35000);
   if(!response.ok||result.ok!==true){
    statusKey=response.status===429?'inquiryRate':'inquiryRetry';
    return;
   }
   form.classList.add('hidden');success.classList.remove('hidden');form.reset();requestId='';lastPayload='';success.focus();
- }catch(error){statusKey='inquiryRetry';}
+ }catch(error){logInquiryFailure('submission_request',error);statusKey='inquiryRetry';}
  finally{
   submitting=false;token='';form.removeAttribute('aria-busy');
   if(!statusKey)statusKey='inquiryVerify';
