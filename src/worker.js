@@ -29,7 +29,9 @@ async function upstream(url,options,timeout){
  const controller=new AbortController();
  const timer=setTimeout(()=>controller.abort(),timeout);
  try{
-  const response=await fetch(url,{...options,signal:controller.signal,redirect:'error'});
+  // Workers support manual redirects across compatibility dates. Never forward secrets to redirect targets.
+  const response=await fetch(url,{...options,signal:controller.signal,redirect:'manual'});
+  if(response.status>=300&&response.status<400)return {response,body:null};
   const body=await response.json().catch(()=>null);
   return {response,body};
  }finally{clearTimeout(timer);}
