@@ -100,8 +100,9 @@
             <label class="field field-wide"><span data-i18n="labelDetails">Your message *</span><textarea name="details" rows="4" required maxlength="5000" placeholder="What would you like to create or improve in your garden?" data-i18n-placeholder="placeholderDetails" aria-describedby="details-error"></textarea><small class="field-error" id="details-error"></small></label>
           </div>
           <div id="inquiry-verification"></div>
-          <p id="form-status" role="status" aria-live="polite" data-i18n="inquiryOffline">For now, please contact us directly by email.</p>
-          <a id="inquiry-email" href="mailto:immaculategardensart@gmail.com" class="button button-ghost" data-i18n="emailInquiry">Email your inquiry</a>
+          <noscript><p>Please enable JavaScript to send an inquiry, or contact us directly by email. / Activa JavaScript para enviar una consulta o escríbenos directamente por correo.</p></noscript>
+          <p id="form-status" role="status" aria-live="polite" data-i18n="inquiryLoading">Preparing your inquiry form…</p>
+          <a id="inquiry-email" href="mailto:immaculategardensart@gmail.com" class="button button-ghost hidden" data-i18n="emailInquiry">Email your inquiry</a>
           <div class="form-actions"><button class="button button-primary" type="submit" id="submit-button" data-i18n="prepare" disabled>Send inquiry</button></div>
         </form>
         <div class="booking-success hidden" id="booking-success" role="status" tabindex="-1">

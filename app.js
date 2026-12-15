@@ -99,6 +99,8 @@ const translations = {
     "labelService": "¿Qué te interesa?",
     "serviceGeneral": "Aún no estoy seguro",
     "sending": "Enviando…",
+    "inquiryLoading": "Preparando el formulario de consulta…",
+    "inquiryVerificationFailed": "No hemos podido completar la verificación. Inténtalo de nuevo o envía tu consulta por correo.",
     "inquiryOffline": "Por ahora, escríbenos directamente por correo electrónico.",
     "emailInquiry": "Enviar consulta por correo",
     "inquiryVerify": "Completa la verificación para enviar tu consulta.",
@@ -208,6 +210,8 @@ const translations = {
     "labelService": "What are you interested in?",
     "serviceGeneral": "I’m not sure yet",
     "sending": "Sending…",
+    "inquiryLoading": "Preparing your inquiry form…",
+    "inquiryVerificationFailed": "Verification could not be completed. Try again or send your inquiry by email.",
     "inquiryOffline": "For now, please contact us directly by email.",
     "emailInquiry": "Email your inquiry",
     "inquiryVerify": "Complete the verification to send your inquiry.",
@@ -221,7 +225,7 @@ const translations = {
 
 let language = 'en';
 let submitting = false;
-let inquiryReady=false, token='', widgetId=null, statusKey='inquiryOffline', requestId='', lastPayload='';
+let inquiryReady=false, token='', widgetId=null, statusKey='inquiryLoading', requestId='', lastPayload='';
 
 const form = document.querySelector('#booking-form');
 const submitButton = document.querySelector('#submit-button');
@@ -267,7 +271,8 @@ function validate(){let first;
 }
 function updateInquiryUI(){
  status.textContent=statusKey?t(statusKey):'';
- emailLink.classList.toggle('hidden',!statusKey||statusKey==='inquiryVerify');
+ const showFallback=!submitting&&['inquiryOffline','inquiryVerificationFailed','inquiryRetry','inquiryRate'].includes(statusKey);
+ emailLink.classList.toggle('hidden',!showFallback);
  submitButton.disabled=submitting||!inquiryReady||!token;
  submitButton.textContent=t(submitting?'sending':'prepare');
 }
@@ -287,7 +292,7 @@ async function initInquiry(){
   const response=await fetch('/api/inquiry-config',{cache:'no-store',signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error('config');
   const config=await response.json();
-  if(!config.enabled||typeof config.siteKey!=='string')return;
+  if(!config.enabled||typeof config.siteKey!=='string'){statusKey='inquiryOffline';updateInquiryUI();return;}
   const script=document.createElement('script');
   script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   script.async=true;
@@ -300,10 +305,10 @@ async function initInquiry(){
   inquiryReady=true;statusKey='inquiryVerify';
   widgetId=window.turnstile.render('#inquiry-verification',{
    sitekey:config.siteKey,action:'inquiry',appearance:'interaction-only',
-   callback:value=>{token=value;if(statusKey==='inquiryVerify')statusKey='';updateInquiryUI();},
+   callback:value=>{token=value;if(['inquiryVerify','inquiryVerificationFailed','inquiryLoading'].includes(statusKey))statusKey='';updateInquiryUI();},
    'expired-callback':verificationLost,
    'timeout-callback':verificationLost,
-   'error-callback':()=>{token='';statusKey='inquiryRetry';updateInquiryUI();}
+   'error-callback':()=>{token='';if(!submitting&&!['inquiryRetry','inquiryRate'].includes(statusKey))statusKey='inquiryVerificationFailed';updateInquiryUI();}
   });
  }catch(error){inquiryReady=false;token='';statusKey='inquiryOffline';}
  updateInquiryUI();
@@ -326,8 +331,8 @@ form.addEventListener('submit',async event=>{
  }catch(error){statusKey='inquiryRetry';}
  finally{
   submitting=false;token='';form.removeAttribute('aria-busy');
-  if(widgetId!==null){try{window.turnstile.reset(widgetId);}catch(error){inquiryReady=false;statusKey='inquiryOffline';}}
   if(!statusKey)statusKey='inquiryVerify';
+  if(widgetId!==null){try{window.turnstile.reset(widgetId);}catch(error){inquiryReady=false;statusKey='inquiryOffline';}}
   updateInquiryUI();
  }
 });
