@@ -27,6 +27,6 @@ Open http://localhost:8000.
 python3 scripts/build.py
 ```
 
-The build writes `dist/index.html` with inline CSS and JavaScript, copies the garden study and artist portrait to `dist/`, and writes `immaculate-gardens-saul.html` with both images embedded for a portable single-file version.
+The build writes `dist/index.html` with inline CSS and JavaScript, copies the garden study, artist portrait, and portfolio images to `dist/`, and writes `immaculate-gardens-saul.html` with the images embedded for a portable single-file version.
 
 Cloudflare Workers deploys the static output and `src/worker.js` together via `wrangler.jsonc`. Static-only local hosting keeps email submission disabled. The repository contains no API credentials.

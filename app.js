@@ -85,7 +85,8 @@ const translations = {
     "artistTextContinuation": "Posteriormente, Saul fundó Immaculate Gardens, combinando más de una década de experiencia, un trabajo artesanal cuidadoso y un profundo respeto por la naturaleza para crear jardines que inspiran calma y conexión.",
     "navPortfolio": "Portafolio",
     "portfolioEyebrow": "Portafolio de jardines",
-    "portfolioPending": "Próximamente, fotografías de proyectos.",
+    "portfolioPending": "Próximamente, más fotografías de proyectos.",
+    "portfolioView01Alt": "Jardinero en una escalera junto a un árbol de hoja perenne de poda artística en un jardín exuberante",
     "portfolioComparison": "Antes y después",
     "portfolioBefore": "Antes",
     "portfolioAfter": "Después",
@@ -206,7 +207,8 @@ const translations = {
     "artistTextContinuation": "Saul went on to found Immaculate Gardens, bringing together more than a decade of experience, thoughtful craftsmanship, and a deep respect for nature to create gardens that inspire calm and connection.",
     "navPortfolio": "Portfolio",
     "portfolioEyebrow": "Garden portfolio",
-    "portfolioPending": "Project photographs coming soon.",
+    "portfolioPending": "More project photographs coming soon.",
+    "portfolioView01Alt": "Gardener on a ladder beside a sculpted evergreen in a lush garden",
     "portfolioComparison": "Before & after",
     "portfolioBefore": "Before",
     "portfolioAfter": "After",
@@ -260,6 +262,7 @@ function setLanguage(lang){
  language=lang;document.documentElement.lang=lang;
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(translations[lang][el.dataset.i18n])el.textContent=t(el.dataset.i18n);});
  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
+ document.querySelectorAll('[data-i18n-alt]').forEach(el=>{if(translations[lang][el.dataset.i18nAlt])el.alt=t(el.dataset.i18nAlt);});
  document.querySelectorAll('.lang-button').forEach(button=>{const active=button.dataset.lang===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  document.querySelectorAll('[data-error-key]').forEach(el=>el.textContent=t(el.dataset.errorKey));
  updateInquiryUI();
