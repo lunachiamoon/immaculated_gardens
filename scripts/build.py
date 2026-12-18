@@ -11,8 +11,10 @@ html = html.replace('<script src="app.js"></script>', '<script>\n' + (root / 'ap
 output = root / 'dist'
 output.mkdir(exist_ok=True)
 (output / 'index.html').write_text(html)
-shutil.copyfile(root / 'garden-study.webp', output / 'garden-study.webp')
-image = base64.b64encode((root / 'garden-study.webp').read_bytes()).decode('ascii')
-portable = html.replace('src="garden-study.webp"', 'src="data:image/webp;base64,' + image + '"')
+portable = html
+for image_name in ('garden-study.webp', 'saul-urias.webp'):
+    shutil.copyfile(root / image_name, output / image_name)
+    image = base64.b64encode((root / image_name).read_bytes()).decode('ascii')
+    portable = portable.replace(f'src="{image_name}"', 'src="data:image/webp;base64,' + image + '"')
 (root / 'immaculate-gardens-saul.html').write_text(portable)
 print('Built dist/ and immaculate-gardens-saul.html')

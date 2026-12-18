@@ -9,7 +9,7 @@ Client-facing bilingual website for Saul Urias, Garden Artist & Designer serving
 - English and Spanish text
 - One-page inquiry form with direct email delivery
 
-The inquiry form uses a same-origin Cloudflare Worker API with Turnstile verification and Resend email delivery to `immaculategardensart@gmail.com`. It remains disabled until the runtime settings are configured and explicitly enabled. See [Email setup](docs/EMAIL-SETUP.md). The garden image is an illustrative generated study, not a photograph of Saul's work.
+The inquiry form uses a same-origin Cloudflare Worker API with Turnstile verification and Resend email delivery to `immaculategardensart@gmail.com`. It remains disabled until the runtime settings are configured and explicitly enabled. See [Email setup](docs/EMAIL-SETUP.md). The garden image is an illustrative generated study, not a photograph of Saul's work. The artist portrait is the supplied photograph of Saul Urias.
 
 ## Run locally
 
@@ -27,6 +27,6 @@ Open http://localhost:8000.
 python3 scripts/build.py
 ```
 
-The build writes `dist/index.html` with inline CSS and JavaScript, copies the garden image to `dist/`, and writes `immaculate-gardens-saul.html` with the image embedded for a portable single-file version.
+The build writes `dist/index.html` with inline CSS and JavaScript, copies the garden study and artist portrait to `dist/`, and writes `immaculate-gardens-saul.html` with both images embedded for a portable single-file version.
 
 Cloudflare Workers deploys the static output and `src/worker.js` together via `wrangler.jsonc`. Static-only local hosting keeps email submission disabled. The repository contains no API credentials.
