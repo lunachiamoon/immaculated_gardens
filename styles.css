@@ -250,6 +250,7 @@ footer > p { margin: 0; }
   align-items: start;
 }
 .artist > .section-heading { grid-area: intro; }
+.artist > .section-heading > p:not(.eyebrow) { max-width: 640px; color: var(--muted); }
 .artist > .philosophy { grid-area: philosophy; }
 .artist-portrait {
   grid-area: portrait;
