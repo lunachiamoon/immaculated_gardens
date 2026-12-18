@@ -302,7 +302,7 @@ footer > p { margin: 0; }
 .portfolio-pending { margin: 0 0 1.5rem; color: var(--muted); font-size: .9rem; }
 .portfolio-groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 4rem);
 }
 .portfolio-group h3 {
@@ -327,6 +327,14 @@ footer > p { margin: 0; }
 .portfolio-photo-placeholder { background: rgba(255,253,248,.65); border: 1px dashed rgba(7,26,31,.25); }
 .portfolio-figure img { height: auto; object-fit: cover; }
 .portfolio-figure img.portfolio-photo-full { aspect-ratio: auto; height: auto; object-fit: contain; }
+/* Keep both views uncropped, with aligned captions in the comparison. */
+.portfolio-comparison-grid { gap: clamp(.85rem, 2vw, 1.75rem); }
+.portfolio-comparison-grid .portfolio-figure img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: rgba(7,26,31,.045);
+}
+.portfolio-group[aria-labelledby="portfolio-gardens-title"] { max-width: 560px; }
 .portfolio-figure figcaption { margin-top: .6rem; font-size: .875rem; font-weight: 600; color: var(--ink-soft); }
 @media (max-width: 820px) {
   .portfolio { scroll-margin-top: 70px; }
@@ -336,4 +344,5 @@ footer > p { margin: 0; }
 }
 @media (max-width: 480px) {
   .portfolio-photo-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: auto; background: transparent; }
 }
