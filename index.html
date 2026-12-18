@@ -69,13 +69,38 @@
     <section class="artist section-shell" id="artist">
       <div class="section-heading">
         <p class="eyebrow" data-i18n="artistEyebrow">The artist</p>
-        <h2 data-i18n="artistTitle">Saul Urias</h2>
+        <h2 id="artist-name" data-i18n="artistTitle">Saul Urias</h2>
         <p data-i18n="artistText">Saul Urias is a Mexican-American landscape artist who creates natural gardens across the Pacific Northwest. He began his career at 19, working alongside his uncles, specialists in Japanese gardens. He later joined Hoichi Kurisu’s team, deepening his expertise in Japanese garden creation and naturalistic pruning.</p>
         <p data-i18n="artistTextContinuation">Saul went on to found Immaculate Gardens, bringing together more than a decade of experience, thoughtful craftsmanship, and a deep respect for nature to create gardens that inspire calm and connection.</p>
       </div>
-      <figure class="artist-portrait">
-        <img src="saul-urias.webp" alt="Saul Urias" width="1370" height="2048" loading="lazy" decoding="async">
-      </figure>
+      <div class="artist-portrait portfolio-carousel" role="group" aria-labelledby="artist-name">
+        <div class="portfolio-carousel-slides" id="artist-photo-slides">
+          <figure class="artist-photo-slide" data-project-key="artistPortraitLabel">
+            <img src="saul-urias.webp" alt="Saul Urias" width="1370" height="2048" loading="lazy" decoding="async">
+            <figcaption class="portfolio-project-name" data-i18n="artistPortraitLabel">Portrait</figcaption>
+          </figure>
+          <figure class="artist-photo-slide" data-project-key="artistPruningLabel">
+            <img src="portfolio/garden-view-01.jpg" alt="Saul Urias on a ladder beside a sculpted evergreen in a lush garden" data-i18n-alt="artistPruningAlt" width="738" height="1600" loading="lazy" decoding="async">
+            <figcaption class="portfolio-project-name" data-i18n="artistPruningLabel">Artistic pruning</figcaption>
+          </figure>
+          <figure class="artist-photo-slide" data-project-key="artistCanopyLabel">
+            <img src="portfolio/artist-tree-canopy.jpg" alt="Saul Urias working among the branches of a mature tree" data-i18n-alt="artistCanopyAlt" width="738" height="1600" loading="lazy" decoding="async">
+            <figcaption class="portfolio-project-name" data-i18n="artistCanopyLabel">Working in the canopy</figcaption>
+          </figure>
+        </div>
+        <div class="portfolio-carousel-controls" hidden>
+          <button class="portfolio-carousel-button" type="button" data-carousel-step="-1" aria-controls="artist-photo-slides">
+            <span aria-hidden="true">‹</span><span class="sr-only" data-i18n="artistPreviousPhoto">Previous artist photo</span>
+          </button>
+          <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
+            <span class="portfolio-carousel-title" data-i18n="artistPortraitLabel">Portrait</span>
+            <span class="portfolio-carousel-count">1 / 3</span>
+          </div>
+          <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="artist-photo-slides">
+            <span aria-hidden="true">›</span><span class="sr-only" data-i18n="artistNextPhoto">Next artist photo</span>
+          </button>
+        </div>
+      </div>
     </section>
 
     <section class="portfolio section-shell" id="portfolio" aria-labelledby="portfolio-title">
@@ -91,7 +116,6 @@
           <div><h3 data-i18n="motif3">Space &amp; time</h3><p data-i18n="motif3Text">Open space, water, and seasonal evolution give the composition room to breathe.</p></div>
         </div>
         <div class="portfolio-work">
-          <p class="portfolio-pending" data-i18n="portfolioPending">More project photographs coming soon.</p>
           <div class="portfolio-groups">
             <section class="portfolio-group" aria-labelledby="portfolio-comparison-title">
               <h3 id="portfolio-comparison-title" data-i18n="portfolioComparison">Before &amp; after</h3>
@@ -102,7 +126,7 @@
                   </button>
                   <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
                     <span class="portfolio-carousel-title" data-i18n="portfolioMapleProject">Japanese maple pruning</span>
-                    <span class="portfolio-carousel-count">1 / 2</span>
+                    <span class="portfolio-carousel-count">1 / 4</span>
                   </div>
                   <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="portfolio-comparison-slides">
                     <span aria-hidden="true">›</span><span class="sr-only" data-i18n="portfolioNext">Next project</span>
@@ -135,20 +159,33 @@
                     </figure>
                   </div>
                 </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioShrubProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioShrubProject">Ornamental shrub pruning</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/shrub-pruning-before.webp" alt="Dense yellow-green ornamental shrub before pruning in front of a hedge" data-i18n-alt="portfolioShrubBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/shrub-pruning-after.jpg" alt="Ornamental shrub after pruning with a more open branching structure" data-i18n-alt="portfolioShrubAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
                 </div>
-              </div>
-            </section>
-            <section class="portfolio-group" aria-labelledby="portfolio-gardens-title">
-              <h3 id="portfolio-gardens-title" data-i18n="portfolioGardens">Selected gardens</h3>
-              <div class="portfolio-photo-grid">
-                <figure class="portfolio-figure">
-                  <img class="portfolio-photo-full" src="portfolio/garden-view-01.jpg" alt="Gardener on a ladder beside a sculpted evergreen in a lush garden" data-i18n-alt="portfolioView01Alt" width="738" height="1600" loading="lazy" decoding="async">
-                  <figcaption data-i18n="portfolioViews">Garden views</figcaption>
-                </figure>
-                <figure class="portfolio-figure">
-                  <div class="portfolio-photo-placeholder" aria-hidden="true"></div>
-                  <figcaption data-i18n="portfolioDetails">Garden details</figcaption>
-                </figure>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPatioTreeProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPatioTreeProject">Patio tree pruning</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/patio-tree-before.webp" alt="Full dense canopy of a broadleaf tree alongside a residential patio" data-i18n-alt="portfolioPatioTreeBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/patio-tree-after.webp" alt="Broadleaf patio tree after pruning with its branches and open canopy visible" data-i18n-alt="portfolioPatioTreeAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                </div>
               </div>
             </section>
           </div>

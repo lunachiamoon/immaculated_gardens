@@ -98,6 +98,19 @@ const translations = {
     "portfolioNext": "Siguiente proyecto",
     "portfolioBackyardBeforeAlt": "Patio antes de la renovación, con terreno irregular, una terraza desgastada y una rampa de madera",
     "portfolioBackyardAfterAlt": "Patio después de la renovación, con sendero de piedra, tierra preparada, cubierta de astillas de madera y barandilla renovada",
+    "portfolioShrubProject": "Poda de arbusto ornamental",
+    "portfolioShrubBeforeAlt": "Arbusto ornamental denso de color amarillo verdoso antes de la poda, frente a un seto",
+    "portfolioShrubAfterAlt": "Arbusto ornamental después de la poda, con una estructura de ramas más abierta",
+    "portfolioPatioTreeProject": "Poda de árbol de patio",
+    "portfolioPatioTreeBeforeAlt": "Copa densa de un árbol de hoja ancha junto a un patio residencial",
+    "portfolioPatioTreeAfterAlt": "Árbol de hoja ancha del patio después de la poda, con ramas visibles y copa más abierta",
+    "artistPortraitLabel": "Retrato",
+    "artistPruningLabel": "Poda artística",
+    "artistCanopyLabel": "Trabajo en la copa del árbol",
+    "artistPruningAlt": "Saul Urias en una escalera junto a un árbol de hoja perenne de poda artística en un jardín exuberante",
+    "artistCanopyAlt": "Saul Urias trabajando entre las ramas de un árbol maduro",
+    "artistPreviousPhoto": "Foto anterior del artista",
+    "artistNextPhoto": "Siguiente foto del artista",
     "portfolioGardens": "Jardines seleccionados",
     "portfolioViews": "Vistas del jardín",
     "portfolioDetails": "Detalles del jardín",
@@ -228,6 +241,19 @@ const translations = {
     "portfolioNext": "Next project",
     "portfolioBackyardBeforeAlt": "Backyard before renovation, with uneven ground, a weathered deck and a wooden ramp",
     "portfolioBackyardAfterAlt": "Backyard after renovation, with a stone walkway, prepared soil, wood-chip ground cover and a renewed deck railing",
+    "portfolioShrubProject": "Ornamental shrub pruning",
+    "portfolioShrubBeforeAlt": "Dense yellow-green ornamental shrub before pruning in front of a hedge",
+    "portfolioShrubAfterAlt": "Ornamental shrub after pruning with a more open branching structure",
+    "portfolioPatioTreeProject": "Patio tree pruning",
+    "portfolioPatioTreeBeforeAlt": "Full dense canopy of a broadleaf tree alongside a residential patio",
+    "portfolioPatioTreeAfterAlt": "Broadleaf patio tree after pruning with its branches and open canopy visible",
+    "artistPortraitLabel": "Portrait",
+    "artistPruningLabel": "Artistic pruning",
+    "artistCanopyLabel": "Working in the canopy",
+    "artistPruningAlt": "Saul Urias on a ladder beside a sculpted evergreen in a lush garden",
+    "artistCanopyAlt": "Saul Urias working among the branches of a mature tree",
+    "artistPreviousPhoto": "Previous artist photo",
+    "artistNextPhoto": "Next artist photo",
     "portfolioGardens": "Selected gardens",
     "portfolioViews": "Garden views",
     "portfolioDetails": "Garden details",
@@ -286,11 +312,9 @@ function setLanguage(lang){
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
 }
-// The slide contains both photographs, so they can never become unsynchronized.
-function initPortfolioCarousel(){
- const carousel=document.querySelector('.portfolio-carousel');
- if(!carousel)return;
- const slides=Array.from(carousel.querySelectorAll('.portfolio-comparison-slide'));
+// Each carousel owns its own index. A comparison slide holds both photographs.
+function initPortfolioCarousel(carousel){
+ const slides=Array.from(carousel.querySelectorAll('[data-project-key]'));
  if(slides.length<2)return;
  const controls=carousel.querySelector('.portfolio-carousel-controls');
  const title=carousel.querySelector('.portfolio-carousel-title');
@@ -329,7 +353,7 @@ function initPortfolioCarousel(){
  carousel.dataset.enhanced='true';
  controls.hidden=false;
 }
-initPortfolioCarousel();
+document.querySelectorAll('.portfolio-carousel').forEach(initPortfolioCarousel);
 document.querySelectorAll('.lang-button').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
 const menuToggle=document.querySelector('.menu-toggle'),siteNav=document.querySelector('.site-nav');
 function closeMenu(){siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}

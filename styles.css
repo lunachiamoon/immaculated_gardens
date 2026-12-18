@@ -335,7 +335,7 @@ footer > p { margin: 0; }
   gap: .75rem;
   margin: 0 0 1rem;
 }
-.portfolio-carousel-controls[hidden], .portfolio-comparison-slide[hidden] { display: none; }
+.portfolio-carousel-controls[hidden], .portfolio-comparison-slide[hidden], .artist-photo-slide[hidden] { display: none; }
 .portfolio-carousel-button {
   display: grid;
   place-items: center;
@@ -364,6 +364,11 @@ footer > p { margin: 0; }
 .portfolio-carousel[data-enhanced] .portfolio-project-name { display: none; }
 .portfolio-carousel[data-enhanced] .portfolio-comparison-slide { margin-top: 0; }
 .portfolio-carousel-slides { touch-action: pan-y pinch-zoom; }
+.artist-photo-slide { margin: 0 0 1rem; }
+.artist-portrait .artist-photo-slide img { aspect-ratio: 2 / 3; object-fit: contain; background: rgba(7,26,31,.045); }
+.artist-portrait .portfolio-carousel-controls { margin: 1rem 0 0; }
+.artist-portrait[data-enhanced] .artist-photo-slide { margin: 0; }
+.artist-portrait .portfolio-project-name { margin-top: .75rem; }
 /* Keep both views uncropped, with aligned captions in the comparison. */
 .portfolio-comparison-grid { gap: clamp(.85rem, 2vw, 1.75rem); }
 .portfolio-comparison-grid .portfolio-figure img {
