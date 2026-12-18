@@ -92,6 +92,12 @@ const translations = {
     "portfolioAfter": "Después",
     "portfolioMapleBeforeAlt": "Arce japonés rojo con follaje en capas antes de la poda, visto desde el jardín",
     "portfolioMapleAfterAlt": "Arce japonés rojo después de la poda, con la estructura de sus ramas visible desde la entrada",
+    "portfolioMapleProject": "Poda de arce japonés",
+    "portfolioBackyardProject": "Renovación de patio",
+    "portfolioPrevious": "Proyecto anterior",
+    "portfolioNext": "Siguiente proyecto",
+    "portfolioBackyardBeforeAlt": "Patio antes de la renovación, con terreno irregular, una terraza desgastada y una rampa de madera",
+    "portfolioBackyardAfterAlt": "Patio después de la renovación, con sendero de piedra, tierra preparada, cubierta de astillas de madera y barandilla renovada",
     "portfolioGardens": "Jardines seleccionados",
     "portfolioViews": "Vistas del jardín",
     "portfolioDetails": "Detalles del jardín",
@@ -216,6 +222,12 @@ const translations = {
     "portfolioAfter": "After",
     "portfolioMapleBeforeAlt": "Red Japanese maple with layered foliage before pruning, viewed from the garden",
     "portfolioMapleAfterAlt": "Red Japanese maple after pruning, with its branching structure visible from the entrance",
+    "portfolioMapleProject": "Japanese maple pruning",
+    "portfolioBackyardProject": "Backyard renovation",
+    "portfolioPrevious": "Previous project",
+    "portfolioNext": "Next project",
+    "portfolioBackyardBeforeAlt": "Backyard before renovation, with uneven ground, a weathered deck and a wooden ramp",
+    "portfolioBackyardAfterAlt": "Backyard after renovation, with a stone walkway, prepared soil, wood-chip ground cover and a renewed deck railing",
     "portfolioGardens": "Selected gardens",
     "portfolioViews": "Garden views",
     "portfolioDetails": "Garden details",
@@ -274,6 +286,50 @@ function setLanguage(lang){
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
 }
+// The slide contains both photographs, so they can never become unsynchronized.
+function initPortfolioCarousel(){
+ const carousel=document.querySelector('.portfolio-carousel');
+ if(!carousel)return;
+ const slides=Array.from(carousel.querySelectorAll('.portfolio-comparison-slide'));
+ if(slides.length<2)return;
+ const controls=carousel.querySelector('.portfolio-carousel-controls');
+ const title=carousel.querySelector('.portfolio-carousel-title');
+ const count=carousel.querySelector('.portfolio-carousel-count');
+ let index=0;
+ function show(next){
+  index=(next+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{slide.hidden=i!==index;});
+  title.dataset.i18n=slides[index].dataset.projectKey;
+  title.textContent=t(title.dataset.i18n);
+  count.textContent=(index+1)+' / '+slides.length;
+ }
+ controls.querySelectorAll('[data-carousel-step]').forEach(button=>{
+  button.addEventListener('click',()=>show(index+Number(button.dataset.carouselStep)));
+ });
+ carousel.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+   event.preventDefault();show(index+(event.key==='ArrowLeft'?-1:1));
+  }
+ });
+ const viewport=carousel.querySelector('.portfolio-carousel-slides');
+ let touch=null;
+ viewport.addEventListener('touchstart',event=>{
+  touch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+ },{passive:true});
+ viewport.addEventListener('touchmove',event=>{if(event.touches.length!==1)touch=null;},{passive:true});
+ viewport.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ viewport.addEventListener('touchend',event=>{
+  if(!touch||event.changedTouches.length!==1){touch=null;return;}
+  const dx=event.changedTouches[0].clientX-touch.x,dy=event.changedTouches[0].clientY-touch.y;
+  touch=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));
+ },{passive:true});
+ show(0);
+ carousel.dataset.enhanced='true';
+ controls.hidden=false;
+}
+initPortfolioCarousel();
 document.querySelectorAll('.lang-button').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
 const menuToggle=document.querySelector('.menu-toggle'),siteNav=document.querySelector('.site-nav');
 function closeMenu(){siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}

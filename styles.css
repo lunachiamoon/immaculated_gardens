@@ -327,6 +327,43 @@ footer > p { margin: 0; }
 .portfolio-photo-placeholder { background: rgba(255,253,248,.65); border: 1px dashed rgba(7,26,31,.25); }
 .portfolio-figure img { height: auto; object-fit: cover; }
 .portfolio-figure img.portfolio-photo-full { aspect-ratio: auto; height: auto; object-fit: contain; }
+/* One shared carousel index keeps the before and after views paired. */
+.portfolio-carousel-controls {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1rem;
+}
+.portfolio-carousel-controls[hidden], .portfolio-comparison-slide[hidden] { display: none; }
+.portfolio-carousel-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.portfolio-carousel-button:hover { background: var(--ink); color: var(--paper); }
+.portfolio-carousel-status {
+  min-width: 0;
+  text-align: center;
+  display: grid;
+  gap: .2rem;
+}
+.portfolio-carousel-title { font-weight: 600; line-height: 1.3; }
+.portfolio-carousel-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.portfolio-project-name { font-size: 1rem; margin: 0 0 .75rem; }
+.portfolio-comparison-slide + .portfolio-comparison-slide { margin-top: 2rem; }
+.portfolio-carousel[data-enhanced] .portfolio-project-name { display: none; }
+.portfolio-carousel[data-enhanced] .portfolio-comparison-slide { margin-top: 0; }
+.portfolio-carousel-slides { touch-action: pan-y pinch-zoom; }
 /* Keep both views uncropped, with aligned captions in the comparison. */
 .portfolio-comparison-grid { gap: clamp(.85rem, 2vw, 1.75rem); }
 .portfolio-comparison-grid .portfolio-figure img {
@@ -344,5 +381,7 @@ footer > p { margin: 0; }
 }
 @media (max-width: 480px) {
   .portfolio-photo-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: auto; background: transparent; }
+  .portfolio-carousel-controls { gap: .5rem; }
+  .portfolio-comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: 3 / 4; border-radius: .65rem; }
 }

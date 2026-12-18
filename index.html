@@ -95,15 +95,47 @@
           <div class="portfolio-groups">
             <section class="portfolio-group" aria-labelledby="portfolio-comparison-title">
               <h3 id="portfolio-comparison-title" data-i18n="portfolioComparison">Before &amp; after</h3>
-              <div class="portfolio-photo-grid portfolio-comparison-grid">
-                <figure class="portfolio-figure">
-                  <img src="portfolio/maple-pruning-before.jpg" alt="Red Japanese maple with layered foliage before pruning, viewed from the garden" data-i18n-alt="portfolioMapleBeforeAlt" width="1600" height="1200" loading="lazy" decoding="async">
-                  <figcaption data-i18n="portfolioBefore">Before</figcaption>
-                </figure>
-                <figure class="portfolio-figure">
-                  <img src="portfolio/maple-pruning-after.jpg" alt="Red Japanese maple after pruning, with its branching structure visible from the entrance" data-i18n-alt="portfolioMapleAfterAlt" width="1200" height="1600" loading="lazy" decoding="async">
-                  <figcaption data-i18n="portfolioAfter">After</figcaption>
-                </figure>
+              <div class="portfolio-carousel" role="group" aria-labelledby="portfolio-comparison-title">
+                <div class="portfolio-carousel-controls" hidden>
+                  <button class="portfolio-carousel-button" type="button" data-carousel-step="-1" aria-controls="portfolio-comparison-slides">
+                    <span aria-hidden="true">‹</span><span class="sr-only" data-i18n="portfolioPrevious">Previous project</span>
+                  </button>
+                  <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
+                    <span class="portfolio-carousel-title" data-i18n="portfolioMapleProject">Japanese maple pruning</span>
+                    <span class="portfolio-carousel-count">1 / 2</span>
+                  </div>
+                  <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="portfolio-comparison-slides">
+                    <span aria-hidden="true">›</span><span class="sr-only" data-i18n="portfolioNext">Next project</span>
+                  </button>
+                </div>
+                <div class="portfolio-carousel-slides" id="portfolio-comparison-slides">
+                <div class="portfolio-comparison-slide" data-project-key="portfolioMapleProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioMapleProject">Japanese maple pruning</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/maple-pruning-before.jpg" alt="Red Japanese maple with layered foliage before pruning, viewed from the garden" data-i18n-alt="portfolioMapleBeforeAlt" width="1600" height="1200" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/maple-pruning-after.jpg" alt="Red Japanese maple after pruning, with its branching structure visible from the entrance" data-i18n-alt="portfolioMapleAfterAlt" width="1200" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioBackyardProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioBackyardProject">Backyard renovation</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/backyard-before.webp" alt="Backyard before renovation, with uneven ground, a weathered deck and a wooden ramp" data-i18n-alt="portfolioBackyardBeforeAlt" width="1080" height="1920" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/backyard-after.webp" alt="Backyard after renovation, with a stone walkway, prepared soil, wood-chip ground cover and a renewed deck railing" data-i18n-alt="portfolioBackyardAfterAlt" width="1201" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                </div>
               </div>
             </section>
             <section class="portfolio-group" aria-labelledby="portfolio-gardens-title">

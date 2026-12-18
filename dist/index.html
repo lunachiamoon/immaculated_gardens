@@ -336,6 +336,43 @@ footer > p { margin: 0; }
 .portfolio-photo-placeholder { background: rgba(255,253,248,.65); border: 1px dashed rgba(7,26,31,.25); }
 .portfolio-figure img { height: auto; object-fit: cover; }
 .portfolio-figure img.portfolio-photo-full { aspect-ratio: auto; height: auto; object-fit: contain; }
+/* One shared carousel index keeps the before and after views paired. */
+.portfolio-carousel-controls {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 1rem;
+}
+.portfolio-carousel-controls[hidden], .portfolio-comparison-slide[hidden] { display: none; }
+.portfolio-carousel-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.portfolio-carousel-button:hover { background: var(--ink); color: var(--paper); }
+.portfolio-carousel-status {
+  min-width: 0;
+  text-align: center;
+  display: grid;
+  gap: .2rem;
+}
+.portfolio-carousel-title { font-weight: 600; line-height: 1.3; }
+.portfolio-carousel-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.portfolio-project-name { font-size: 1rem; margin: 0 0 .75rem; }
+.portfolio-comparison-slide + .portfolio-comparison-slide { margin-top: 2rem; }
+.portfolio-carousel[data-enhanced] .portfolio-project-name { display: none; }
+.portfolio-carousel[data-enhanced] .portfolio-comparison-slide { margin-top: 0; }
+.portfolio-carousel-slides { touch-action: pan-y pinch-zoom; }
 /* Keep both views uncropped, with aligned captions in the comparison. */
 .portfolio-comparison-grid { gap: clamp(.85rem, 2vw, 1.75rem); }
 .portfolio-comparison-grid .portfolio-figure img {
@@ -353,7 +390,9 @@ footer > p { margin: 0; }
 }
 @media (max-width: 480px) {
   .portfolio-photo-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: auto; background: transparent; }
+  .portfolio-carousel-controls { gap: .5rem; }
+  .portfolio-comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: 3 / 4; border-radius: .65rem; }
 }
 
 </style>
@@ -445,15 +484,47 @@ footer > p { margin: 0; }
           <div class="portfolio-groups">
             <section class="portfolio-group" aria-labelledby="portfolio-comparison-title">
               <h3 id="portfolio-comparison-title" data-i18n="portfolioComparison">Before &amp; after</h3>
-              <div class="portfolio-photo-grid portfolio-comparison-grid">
-                <figure class="portfolio-figure">
-                  <img src="portfolio/maple-pruning-before.jpg" alt="Red Japanese maple with layered foliage before pruning, viewed from the garden" data-i18n-alt="portfolioMapleBeforeAlt" width="1600" height="1200" loading="lazy" decoding="async">
-                  <figcaption data-i18n="portfolioBefore">Before</figcaption>
-                </figure>
-                <figure class="portfolio-figure">
-                  <img src="portfolio/maple-pruning-after.jpg" alt="Red Japanese maple after pruning, with its branching structure visible from the entrance" data-i18n-alt="portfolioMapleAfterAlt" width="1200" height="1600" loading="lazy" decoding="async">
-                  <figcaption data-i18n="portfolioAfter">After</figcaption>
-                </figure>
+              <div class="portfolio-carousel" role="group" aria-labelledby="portfolio-comparison-title">
+                <div class="portfolio-carousel-controls" hidden>
+                  <button class="portfolio-carousel-button" type="button" data-carousel-step="-1" aria-controls="portfolio-comparison-slides">
+                    <span aria-hidden="true">‹</span><span class="sr-only" data-i18n="portfolioPrevious">Previous project</span>
+                  </button>
+                  <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
+                    <span class="portfolio-carousel-title" data-i18n="portfolioMapleProject">Japanese maple pruning</span>
+                    <span class="portfolio-carousel-count">1 / 2</span>
+                  </div>
+                  <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="portfolio-comparison-slides">
+                    <span aria-hidden="true">›</span><span class="sr-only" data-i18n="portfolioNext">Next project</span>
+                  </button>
+                </div>
+                <div class="portfolio-carousel-slides" id="portfolio-comparison-slides">
+                <div class="portfolio-comparison-slide" data-project-key="portfolioMapleProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioMapleProject">Japanese maple pruning</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/maple-pruning-before.jpg" alt="Red Japanese maple with layered foliage before pruning, viewed from the garden" data-i18n-alt="portfolioMapleBeforeAlt" width="1600" height="1200" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/maple-pruning-after.jpg" alt="Red Japanese maple after pruning, with its branching structure visible from the entrance" data-i18n-alt="portfolioMapleAfterAlt" width="1200" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioBackyardProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioBackyardProject">Backyard renovation</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/backyard-before.webp" alt="Backyard before renovation, with uneven ground, a weathered deck and a wooden ramp" data-i18n-alt="portfolioBackyardBeforeAlt" width="1080" height="1920" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/backyard-after.webp" alt="Backyard after renovation, with a stone walkway, prepared soil, wood-chip ground cover and a renewed deck railing" data-i18n-alt="portfolioBackyardAfterAlt" width="1201" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                </div>
               </div>
             </section>
             <section class="portfolio-group" aria-labelledby="portfolio-gardens-title">
@@ -623,6 +694,12 @@ const translations = {
     "portfolioAfter": "Después",
     "portfolioMapleBeforeAlt": "Arce japonés rojo con follaje en capas antes de la poda, visto desde el jardín",
     "portfolioMapleAfterAlt": "Arce japonés rojo después de la poda, con la estructura de sus ramas visible desde la entrada",
+    "portfolioMapleProject": "Poda de arce japonés",
+    "portfolioBackyardProject": "Renovación de patio",
+    "portfolioPrevious": "Proyecto anterior",
+    "portfolioNext": "Siguiente proyecto",
+    "portfolioBackyardBeforeAlt": "Patio antes de la renovación, con terreno irregular, una terraza desgastada y una rampa de madera",
+    "portfolioBackyardAfterAlt": "Patio después de la renovación, con sendero de piedra, tierra preparada, cubierta de astillas de madera y barandilla renovada",
     "portfolioGardens": "Jardines seleccionados",
     "portfolioViews": "Vistas del jardín",
     "portfolioDetails": "Detalles del jardín",
@@ -747,6 +824,12 @@ const translations = {
     "portfolioAfter": "After",
     "portfolioMapleBeforeAlt": "Red Japanese maple with layered foliage before pruning, viewed from the garden",
     "portfolioMapleAfterAlt": "Red Japanese maple after pruning, with its branching structure visible from the entrance",
+    "portfolioMapleProject": "Japanese maple pruning",
+    "portfolioBackyardProject": "Backyard renovation",
+    "portfolioPrevious": "Previous project",
+    "portfolioNext": "Next project",
+    "portfolioBackyardBeforeAlt": "Backyard before renovation, with uneven ground, a weathered deck and a wooden ramp",
+    "portfolioBackyardAfterAlt": "Backyard after renovation, with a stone walkway, prepared soil, wood-chip ground cover and a renewed deck railing",
     "portfolioGardens": "Selected gardens",
     "portfolioViews": "Garden views",
     "portfolioDetails": "Garden details",
@@ -805,6 +888,50 @@ function setLanguage(lang){
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
 }
+// The slide contains both photographs, so they can never become unsynchronized.
+function initPortfolioCarousel(){
+ const carousel=document.querySelector('.portfolio-carousel');
+ if(!carousel)return;
+ const slides=Array.from(carousel.querySelectorAll('.portfolio-comparison-slide'));
+ if(slides.length<2)return;
+ const controls=carousel.querySelector('.portfolio-carousel-controls');
+ const title=carousel.querySelector('.portfolio-carousel-title');
+ const count=carousel.querySelector('.portfolio-carousel-count');
+ let index=0;
+ function show(next){
+  index=(next+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{slide.hidden=i!==index;});
+  title.dataset.i18n=slides[index].dataset.projectKey;
+  title.textContent=t(title.dataset.i18n);
+  count.textContent=(index+1)+' / '+slides.length;
+ }
+ controls.querySelectorAll('[data-carousel-step]').forEach(button=>{
+  button.addEventListener('click',()=>show(index+Number(button.dataset.carouselStep)));
+ });
+ carousel.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+   event.preventDefault();show(index+(event.key==='ArrowLeft'?-1:1));
+  }
+ });
+ const viewport=carousel.querySelector('.portfolio-carousel-slides');
+ let touch=null;
+ viewport.addEventListener('touchstart',event=>{
+  touch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+ },{passive:true});
+ viewport.addEventListener('touchmove',event=>{if(event.touches.length!==1)touch=null;},{passive:true});
+ viewport.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
+ viewport.addEventListener('touchend',event=>{
+  if(!touch||event.changedTouches.length!==1){touch=null;return;}
+  const dx=event.changedTouches[0].clientX-touch.x,dy=event.changedTouches[0].clientY-touch.y;
+  touch=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));
+ },{passive:true});
+ show(0);
+ carousel.dataset.enhanced='true';
+ controls.hidden=false;
+}
+initPortfolioCarousel();
 document.querySelectorAll('.lang-button').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
 const menuToggle=document.querySelector('.menu-toggle'),siteNav=document.querySelector('.site-nav');
 function closeMenu(){siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}
