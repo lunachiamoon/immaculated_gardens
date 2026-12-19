@@ -241,8 +241,8 @@ footer > p { margin: 0; }
 .artist {
   background: var(--paper);
   display: grid;
-  grid-template-columns: minmax(0, 640px) minmax(0, 380px);
-  grid-template-areas: "intro portrait";
+  grid-template-columns: minmax(0, 380px) minmax(0, 640px);
+  grid-template-areas: "portrait intro";
   column-gap: clamp(2rem, 6vw, 6rem);
   row-gap: 2rem;
   justify-content: center;
@@ -390,3 +390,19 @@ footer > p { margin: 0; }
   .portfolio-comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
   .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: 3 / 4; border-radius: .65rem; }
 }
+
+/* Artist rotation control and panoramic comparisons. */
+.artist-rotation-toggle {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: .85rem;
+  cursor: pointer;
+}
+.artist-rotation-toggle:hover { color: var(--ink); background: var(--paper); }
+.portfolio-comparison-wide .portfolio-figure img { aspect-ratio: 1600 / 737; }

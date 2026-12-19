@@ -73,7 +73,7 @@
         <p data-i18n="artistText">Saul Urias is a Mexican-American landscape artist who creates natural gardens across the Pacific Northwest. He began his career at 19, working alongside his uncles, specialists in Japanese gardens. He later joined Hoichi Kurisu’s team, deepening his expertise in Japanese garden creation and naturalistic pruning.</p>
         <p data-i18n="artistTextContinuation">Saul went on to found Immaculate Gardens, bringing together more than a decade of experience, thoughtful craftsmanship, and a deep respect for nature to create gardens that inspire calm and connection.</p>
       </div>
-      <div class="artist-portrait portfolio-carousel" role="group" aria-labelledby="artist-name">
+      <div class="artist-portrait portfolio-carousel" data-autoplay="6000" role="group" aria-labelledby="artist-name">
         <div class="portfolio-carousel-slides" id="artist-photo-slides">
           <figure class="artist-photo-slide" data-project-key="artistPortraitLabel">
             <img src="saul-urias.webp" alt="Saul Urias" width="1370" height="2048" loading="lazy" decoding="async">
@@ -99,6 +99,7 @@
           <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="artist-photo-slides">
             <span aria-hidden="true">›</span><span class="sr-only" data-i18n="artistNextPhoto">Next artist photo</span>
           </button>
+          <button class="artist-rotation-toggle" type="button" data-carousel-toggle data-i18n="artistPause">Pause slideshow</button>
         </div>
       </div>
     </section>
@@ -126,7 +127,7 @@
                   </button>
                   <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
                     <span class="portfolio-carousel-title" data-i18n="portfolioMapleProject">Japanese maple pruning</span>
-                    <span class="portfolio-carousel-count">1 / 4</span>
+                    <span class="portfolio-carousel-count">1 / 9</span>
                   </div>
                   <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="portfolio-comparison-slides">
                     <span aria-hidden="true">›</span><span class="sr-only" data-i18n="portfolioNext">Next project</span>
@@ -181,6 +182,71 @@
                     </figure>
                     <figure class="portfolio-figure">
                       <img src="portfolio/patio-tree-after.webp" alt="Broadleaf patio tree after pruning with its branches and open canopy visible" data-i18n-alt="portfolioPatioTreeAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPaverPatioProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPaverPatioProject">Paver patio installation</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid portfolio-comparison-wide">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-patio-before.webp" alt="Unpaved backyard beside a stone retaining wall and wooden fence" data-i18n-alt="portfolioPaverPatioBeforeAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-patio-after.webp" alt="Finished backyard paver patio with raised planting beds" data-i18n-alt="portfolioPaverPatioAfterAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPaverSidepathProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPaverSidepathProject">Side walkway installation</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-sidepath-before.webp" alt="Bare soil along the narrow passage between a house and wooden fence" data-i18n-alt="portfolioPaverSidepathBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-sidepath-after.webp" alt="Finished gray paver walkway leading into the backyard" data-i18n-alt="portfolioPaverSidepathAfterAlt" width="738" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPaverCourtyardProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPaverCourtyardProject">Paver courtyard — another view</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid portfolio-comparison-wide">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-courtyard-before.webp" alt="Unfinished backyard viewed from the covered patio" data-i18n-alt="portfolioPaverCourtyardBeforeAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-courtyard-after.webp" alt="Paved courtyard surrounded by raised beds and an existing retaining wall" data-i18n-alt="portfolioPaverCourtyardAfterAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioFlagstonePathProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioFlagstonePathProject">Flagstone garden path</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-path-before.jpg" alt="Widely spaced stepping stones winding through a garden" data-i18n-alt="portfolioFlagstonePathBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-path-after.jpg" alt="Refined flagstone path with closely fitted stones set in gravel" data-i18n-alt="portfolioFlagstonePathAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioFlagstoneReturnProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioFlagstoneReturnProject">Flagstone path — another view</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-return-before.jpg" alt="Uneven stepping stones on a garden path beside a stone wall" data-i18n-alt="portfolioFlagstoneReturnBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-return-after.jpg" alt="Continuous flagstone walkway beside the stone wall and garden plantings" data-i18n-alt="portfolioFlagstoneReturnAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
                       <figcaption data-i18n="portfolioAfter">After</figcaption>
                     </figure>
                   </div>

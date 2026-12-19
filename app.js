@@ -111,6 +111,23 @@ const translations = {
     "artistCanopyAlt": "Saul Urias trabajando entre las ramas de un árbol maduro",
     "artistPreviousPhoto": "Foto anterior del artista",
     "artistNextPhoto": "Siguiente foto del artista",
+    "portfolioPaverPatioProject": "Instalación de patio de adoquines",
+    "portfolioPaverPatioBeforeAlt": "Patio sin pavimentar junto a un muro de contención de piedra y una cerca de madera",
+    "portfolioPaverPatioAfterAlt": "Patio terminado con adoquines y bancales elevados",
+    "portfolioPaverSidepathProject": "Instalación de sendero lateral",
+    "portfolioPaverSidepathBeforeAlt": "Suelo sin pavimentar en el pasillo entre una casa y una cerca de madera",
+    "portfolioPaverSidepathAfterAlt": "Sendero terminado con adoquines grises que conduce al patio trasero",
+    "portfolioPaverCourtyardProject": "Patio de adoquines — otra vista",
+    "portfolioPaverCourtyardBeforeAlt": "Patio trasero sin terminar visto desde la terraza cubierta",
+    "portfolioPaverCourtyardAfterAlt": "Patio pavimentado rodeado de bancales elevados y un muro de contención existente",
+    "portfolioFlagstonePathProject": "Sendero de lajas en el jardín",
+    "portfolioFlagstonePathBeforeAlt": "Piedras de paso muy separadas a lo largo de un jardín",
+    "portfolioFlagstonePathAfterAlt": "Sendero de lajas refinado con piedras ajustadas sobre grava",
+    "portfolioFlagstoneReturnProject": "Sendero de lajas — otra vista",
+    "portfolioFlagstoneReturnBeforeAlt": "Piedras de paso irregulares en un sendero junto a un muro de piedra",
+    "portfolioFlagstoneReturnAfterAlt": "Sendero continuo de lajas junto al muro de piedra y las plantas del jardín",
+    "artistPause": "Pausar presentación",
+    "artistPlay": "Reproducir presentación",
     "portfolioGardens": "Jardines seleccionados",
     "portfolioViews": "Vistas del jardín",
     "portfolioDetails": "Detalles del jardín",
@@ -254,6 +271,23 @@ const translations = {
     "artistCanopyAlt": "Saul Urias working among the branches of a mature tree",
     "artistPreviousPhoto": "Previous artist photo",
     "artistNextPhoto": "Next artist photo",
+    "portfolioPaverPatioProject": "Paver patio installation",
+    "portfolioPaverPatioBeforeAlt": "Unpaved backyard beside a stone retaining wall and wooden fence",
+    "portfolioPaverPatioAfterAlt": "Finished backyard paver patio with raised planting beds",
+    "portfolioPaverSidepathProject": "Side walkway installation",
+    "portfolioPaverSidepathBeforeAlt": "Bare soil along the narrow passage between a house and wooden fence",
+    "portfolioPaverSidepathAfterAlt": "Finished gray paver walkway leading into the backyard",
+    "portfolioPaverCourtyardProject": "Paver courtyard — another view",
+    "portfolioPaverCourtyardBeforeAlt": "Unfinished backyard viewed from the covered patio",
+    "portfolioPaverCourtyardAfterAlt": "Paved courtyard surrounded by raised beds and an existing retaining wall",
+    "portfolioFlagstonePathProject": "Flagstone garden path",
+    "portfolioFlagstonePathBeforeAlt": "Widely spaced stepping stones winding through a garden",
+    "portfolioFlagstonePathAfterAlt": "Refined flagstone path with closely fitted stones set in gravel",
+    "portfolioFlagstoneReturnProject": "Flagstone path — another view",
+    "portfolioFlagstoneReturnBeforeAlt": "Uneven stepping stones on a garden path beside a stone wall",
+    "portfolioFlagstoneReturnAfterAlt": "Continuous flagstone walkway beside the stone wall and garden plantings",
+    "artistPause": "Pause slideshow",
+    "artistPlay": "Play slideshow",
     "portfolioGardens": "Selected gardens",
     "portfolioViews": "Garden views",
     "portfolioDetails": "Garden details",
@@ -319,13 +353,29 @@ function initPortfolioCarousel(carousel){
  const controls=carousel.querySelector('.portfolio-carousel-controls');
  const title=carousel.querySelector('.portfolio-carousel-title');
  const count=carousel.querySelector('.portfolio-carousel-count');
- let index=0;
+ const toggle=controls.querySelector('[data-carousel-toggle]');
+ const delay=Number(carousel.dataset.autoplay)||0;
+ const status=carousel.querySelector('.portfolio-carousel-status');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,timer=null,playing=Boolean(delay)&&!motion.matches,inView=!('IntersectionObserver' in window),hovering=false;
+ function scheduleRotation(){
+  clearTimeout(timer);timer=null;
+  if(delay&&playing&&inView&&!hovering&&!document.hidden)timer=setTimeout(()=>show(index+1),delay);
+ }
+ function updateRotation(){
+  if(!toggle)return;
+  toggle.dataset.i18n=playing?'artistPause':'artistPlay';
+  toggle.textContent=t(toggle.dataset.i18n);
+  status.setAttribute('aria-live',playing?'off':'polite');
+  scheduleRotation();
+ }
  function show(next){
   index=(next+slides.length)%slides.length;
   slides.forEach((slide,i)=>{slide.hidden=i!==index;});
   title.dataset.i18n=slides[index].dataset.projectKey;
   title.textContent=t(title.dataset.i18n);
   count.textContent=(index+1)+' / '+slides.length;
+  scheduleRotation();
  }
  controls.querySelectorAll('[data-carousel-step]').forEach(button=>{
   button.addEventListener('click',()=>show(index+Number(button.dataset.carouselStep)));
@@ -349,6 +399,28 @@ function initPortfolioCarousel(carousel){
   touch=null;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));
  },{passive:true});
+ if(delay&&toggle){
+  // Start only when this gallery is visible; respectful of reduced motion and explicit pause.
+  toggle.addEventListener('click',()=>{playing=!playing;updateRotation();});
+  carousel.addEventListener('mouseenter',()=>{hovering=true;scheduleRotation();});
+  carousel.addEventListener('mouseleave',()=>{hovering=false;scheduleRotation();});
+  carousel.addEventListener('focusin',event=>{
+   if(event.target!==toggle&&playing){playing=false;updateRotation();}
+  });
+  document.addEventListener('visibilitychange',scheduleRotation);
+  const onMotionChange=event=>{if(event.matches){playing=false;updateRotation();}};
+  if(motion.addEventListener)motion.addEventListener('change',onMotionChange);
+  else if(motion.addListener)motion.addListener(onMotionChange);
+  if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+    inView=entries[0].isIntersecting;
+    if(inView)slides.forEach(slide=>slide.querySelectorAll('img').forEach(img=>{img.loading='eager';}));
+    scheduleRotation();
+   },{threshold:.25});
+   observer.observe(carousel);
+  }
+  updateRotation();
+ }
  show(0);
  carousel.dataset.enhanced='true';
  controls.hidden=false;

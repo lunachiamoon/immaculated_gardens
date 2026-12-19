@@ -250,8 +250,8 @@ footer > p { margin: 0; }
 .artist {
   background: var(--paper);
   display: grid;
-  grid-template-columns: minmax(0, 640px) minmax(0, 380px);
-  grid-template-areas: "intro portrait";
+  grid-template-columns: minmax(0, 380px) minmax(0, 640px);
+  grid-template-areas: "portrait intro";
   column-gap: clamp(2rem, 6vw, 6rem);
   row-gap: 2rem;
   justify-content: center;
@@ -400,6 +400,22 @@ footer > p { margin: 0; }
   .portfolio-comparison-grid .portfolio-figure img { aspect-ratio: 3 / 4; border-radius: .65rem; }
 }
 
+/* Artist rotation control and panoramic comparisons. */
+.artist-rotation-toggle {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-height: 44px;
+  padding: .4rem .9rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: .85rem;
+  cursor: pointer;
+}
+.artist-rotation-toggle:hover { color: var(--ink); background: var(--paper); }
+.portfolio-comparison-wide .portfolio-figure img { aspect-ratio: 1600 / 737; }
+
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23183936'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e5b968' stroke-width='2'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-size='11' fill='white'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
@@ -467,7 +483,7 @@ footer > p { margin: 0; }
         <p data-i18n="artistText">Saul Urias is a Mexican-American landscape artist who creates natural gardens across the Pacific Northwest. He began his career at 19, working alongside his uncles, specialists in Japanese gardens. He later joined Hoichi Kurisu’s team, deepening his expertise in Japanese garden creation and naturalistic pruning.</p>
         <p data-i18n="artistTextContinuation">Saul went on to found Immaculate Gardens, bringing together more than a decade of experience, thoughtful craftsmanship, and a deep respect for nature to create gardens that inspire calm and connection.</p>
       </div>
-      <div class="artist-portrait portfolio-carousel" role="group" aria-labelledby="artist-name">
+      <div class="artist-portrait portfolio-carousel" data-autoplay="6000" role="group" aria-labelledby="artist-name">
         <div class="portfolio-carousel-slides" id="artist-photo-slides">
           <figure class="artist-photo-slide" data-project-key="artistPortraitLabel">
             <img src="saul-urias.webp" alt="Saul Urias" width="1370" height="2048" loading="lazy" decoding="async">
@@ -493,6 +509,7 @@ footer > p { margin: 0; }
           <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="artist-photo-slides">
             <span aria-hidden="true">›</span><span class="sr-only" data-i18n="artistNextPhoto">Next artist photo</span>
           </button>
+          <button class="artist-rotation-toggle" type="button" data-carousel-toggle data-i18n="artistPause">Pause slideshow</button>
         </div>
       </div>
     </section>
@@ -520,7 +537,7 @@ footer > p { margin: 0; }
                   </button>
                   <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
                     <span class="portfolio-carousel-title" data-i18n="portfolioMapleProject">Japanese maple pruning</span>
-                    <span class="portfolio-carousel-count">1 / 4</span>
+                    <span class="portfolio-carousel-count">1 / 9</span>
                   </div>
                   <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="portfolio-comparison-slides">
                     <span aria-hidden="true">›</span><span class="sr-only" data-i18n="portfolioNext">Next project</span>
@@ -575,6 +592,71 @@ footer > p { margin: 0; }
                     </figure>
                     <figure class="portfolio-figure">
                       <img src="portfolio/patio-tree-after.webp" alt="Broadleaf patio tree after pruning with its branches and open canopy visible" data-i18n-alt="portfolioPatioTreeAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPaverPatioProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPaverPatioProject">Paver patio installation</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid portfolio-comparison-wide">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-patio-before.webp" alt="Unpaved backyard beside a stone retaining wall and wooden fence" data-i18n-alt="portfolioPaverPatioBeforeAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-patio-after.webp" alt="Finished backyard paver patio with raised planting beds" data-i18n-alt="portfolioPaverPatioAfterAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPaverSidepathProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPaverSidepathProject">Side walkway installation</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-sidepath-before.webp" alt="Bare soil along the narrow passage between a house and wooden fence" data-i18n-alt="portfolioPaverSidepathBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-sidepath-after.webp" alt="Finished gray paver walkway leading into the backyard" data-i18n-alt="portfolioPaverSidepathAfterAlt" width="738" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioPaverCourtyardProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioPaverCourtyardProject">Paver courtyard — another view</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid portfolio-comparison-wide">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-courtyard-before.webp" alt="Unfinished backyard viewed from the covered patio" data-i18n-alt="portfolioPaverCourtyardBeforeAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/paver-courtyard-after.webp" alt="Paved courtyard surrounded by raised beds and an existing retaining wall" data-i18n-alt="portfolioPaverCourtyardAfterAlt" width="1600" height="737" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioFlagstonePathProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioFlagstonePathProject">Flagstone garden path</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-path-before.jpg" alt="Widely spaced stepping stones winding through a garden" data-i18n-alt="portfolioFlagstonePathBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-path-after.jpg" alt="Refined flagstone path with closely fitted stones set in gravel" data-i18n-alt="portfolioFlagstonePathAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioFlagstoneReturnProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioFlagstoneReturnProject">Flagstone path — another view</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid">
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-return-before.jpg" alt="Uneven stepping stones on a garden path beside a stone wall" data-i18n-alt="portfolioFlagstoneReturnBeforeAlt" width="737" height="1600" loading="lazy" decoding="async">
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <img src="portfolio/flagstone-return-after.jpg" alt="Continuous flagstone walkway beside the stone wall and garden plantings" data-i18n-alt="portfolioFlagstoneReturnAfterAlt" width="737" height="1600" loading="lazy" decoding="async">
                       <figcaption data-i18n="portfolioAfter">After</figcaption>
                     </figure>
                   </div>
@@ -755,6 +837,23 @@ const translations = {
     "artistCanopyAlt": "Saul Urias trabajando entre las ramas de un árbol maduro",
     "artistPreviousPhoto": "Foto anterior del artista",
     "artistNextPhoto": "Siguiente foto del artista",
+    "portfolioPaverPatioProject": "Instalación de patio de adoquines",
+    "portfolioPaverPatioBeforeAlt": "Patio sin pavimentar junto a un muro de contención de piedra y una cerca de madera",
+    "portfolioPaverPatioAfterAlt": "Patio terminado con adoquines y bancales elevados",
+    "portfolioPaverSidepathProject": "Instalación de sendero lateral",
+    "portfolioPaverSidepathBeforeAlt": "Suelo sin pavimentar en el pasillo entre una casa y una cerca de madera",
+    "portfolioPaverSidepathAfterAlt": "Sendero terminado con adoquines grises que conduce al patio trasero",
+    "portfolioPaverCourtyardProject": "Patio de adoquines — otra vista",
+    "portfolioPaverCourtyardBeforeAlt": "Patio trasero sin terminar visto desde la terraza cubierta",
+    "portfolioPaverCourtyardAfterAlt": "Patio pavimentado rodeado de bancales elevados y un muro de contención existente",
+    "portfolioFlagstonePathProject": "Sendero de lajas en el jardín",
+    "portfolioFlagstonePathBeforeAlt": "Piedras de paso muy separadas a lo largo de un jardín",
+    "portfolioFlagstonePathAfterAlt": "Sendero de lajas refinado con piedras ajustadas sobre grava",
+    "portfolioFlagstoneReturnProject": "Sendero de lajas — otra vista",
+    "portfolioFlagstoneReturnBeforeAlt": "Piedras de paso irregulares en un sendero junto a un muro de piedra",
+    "portfolioFlagstoneReturnAfterAlt": "Sendero continuo de lajas junto al muro de piedra y las plantas del jardín",
+    "artistPause": "Pausar presentación",
+    "artistPlay": "Reproducir presentación",
     "portfolioGardens": "Jardines seleccionados",
     "portfolioViews": "Vistas del jardín",
     "portfolioDetails": "Detalles del jardín",
@@ -898,6 +997,23 @@ const translations = {
     "artistCanopyAlt": "Saul Urias working among the branches of a mature tree",
     "artistPreviousPhoto": "Previous artist photo",
     "artistNextPhoto": "Next artist photo",
+    "portfolioPaverPatioProject": "Paver patio installation",
+    "portfolioPaverPatioBeforeAlt": "Unpaved backyard beside a stone retaining wall and wooden fence",
+    "portfolioPaverPatioAfterAlt": "Finished backyard paver patio with raised planting beds",
+    "portfolioPaverSidepathProject": "Side walkway installation",
+    "portfolioPaverSidepathBeforeAlt": "Bare soil along the narrow passage between a house and wooden fence",
+    "portfolioPaverSidepathAfterAlt": "Finished gray paver walkway leading into the backyard",
+    "portfolioPaverCourtyardProject": "Paver courtyard — another view",
+    "portfolioPaverCourtyardBeforeAlt": "Unfinished backyard viewed from the covered patio",
+    "portfolioPaverCourtyardAfterAlt": "Paved courtyard surrounded by raised beds and an existing retaining wall",
+    "portfolioFlagstonePathProject": "Flagstone garden path",
+    "portfolioFlagstonePathBeforeAlt": "Widely spaced stepping stones winding through a garden",
+    "portfolioFlagstonePathAfterAlt": "Refined flagstone path with closely fitted stones set in gravel",
+    "portfolioFlagstoneReturnProject": "Flagstone path — another view",
+    "portfolioFlagstoneReturnBeforeAlt": "Uneven stepping stones on a garden path beside a stone wall",
+    "portfolioFlagstoneReturnAfterAlt": "Continuous flagstone walkway beside the stone wall and garden plantings",
+    "artistPause": "Pause slideshow",
+    "artistPlay": "Play slideshow",
     "portfolioGardens": "Selected gardens",
     "portfolioViews": "Garden views",
     "portfolioDetails": "Garden details",
@@ -963,13 +1079,29 @@ function initPortfolioCarousel(carousel){
  const controls=carousel.querySelector('.portfolio-carousel-controls');
  const title=carousel.querySelector('.portfolio-carousel-title');
  const count=carousel.querySelector('.portfolio-carousel-count');
- let index=0;
+ const toggle=controls.querySelector('[data-carousel-toggle]');
+ const delay=Number(carousel.dataset.autoplay)||0;
+ const status=carousel.querySelector('.portfolio-carousel-status');
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let index=0,timer=null,playing=Boolean(delay)&&!motion.matches,inView=!('IntersectionObserver' in window),hovering=false;
+ function scheduleRotation(){
+  clearTimeout(timer);timer=null;
+  if(delay&&playing&&inView&&!hovering&&!document.hidden)timer=setTimeout(()=>show(index+1),delay);
+ }
+ function updateRotation(){
+  if(!toggle)return;
+  toggle.dataset.i18n=playing?'artistPause':'artistPlay';
+  toggle.textContent=t(toggle.dataset.i18n);
+  status.setAttribute('aria-live',playing?'off':'polite');
+  scheduleRotation();
+ }
  function show(next){
   index=(next+slides.length)%slides.length;
   slides.forEach((slide,i)=>{slide.hidden=i!==index;});
   title.dataset.i18n=slides[index].dataset.projectKey;
   title.textContent=t(title.dataset.i18n);
   count.textContent=(index+1)+' / '+slides.length;
+  scheduleRotation();
  }
  controls.querySelectorAll('[data-carousel-step]').forEach(button=>{
   button.addEventListener('click',()=>show(index+Number(button.dataset.carouselStep)));
@@ -993,6 +1125,28 @@ function initPortfolioCarousel(carousel){
   touch=null;
   if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(index+(dx<0?1:-1));
  },{passive:true});
+ if(delay&&toggle){
+  // Start only when this gallery is visible; respectful of reduced motion and explicit pause.
+  toggle.addEventListener('click',()=>{playing=!playing;updateRotation();});
+  carousel.addEventListener('mouseenter',()=>{hovering=true;scheduleRotation();});
+  carousel.addEventListener('mouseleave',()=>{hovering=false;scheduleRotation();});
+  carousel.addEventListener('focusin',event=>{
+   if(event.target!==toggle&&playing){playing=false;updateRotation();}
+  });
+  document.addEventListener('visibilitychange',scheduleRotation);
+  const onMotionChange=event=>{if(event.matches){playing=false;updateRotation();}};
+  if(motion.addEventListener)motion.addEventListener('change',onMotionChange);
+  else if(motion.addListener)motion.addListener(onMotionChange);
+  if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+    inView=entries[0].isIntersecting;
+    if(inView)slides.forEach(slide=>slide.querySelectorAll('img').forEach(img=>{img.loading='eager';}));
+    scheduleRotation();
+   },{threshold:.25});
+   observer.observe(carousel);
+  }
+  updateRotation();
+ }
  show(0);
  carousel.dataset.enhanced='true';
  controls.hidden=false;
