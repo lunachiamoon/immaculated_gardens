@@ -416,6 +416,21 @@ footer > p { margin: 0; }
 .artist-rotation-toggle:hover { color: var(--ink); background: var(--paper); }
 .portfolio-comparison-wide .portfolio-figure img { aspect-ratio: 1600 / 737; }
 
+/* Video comparisons use the original portrait framing and native playback controls. */
+.portfolio-video-grid .portfolio-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 478 / 850;
+  object-fit: contain;
+  background: var(--ink);
+  border-radius: var(--radius-md);
+  touch-action: auto;
+}
+@media (max-width: 480px) {
+  .portfolio-video-grid .portfolio-figure video { border-radius: .65rem; }
+}
+
 </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23183936'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e5b968' stroke-width='2'/%3E%3Ctext x='16' y='20' text-anchor='middle' font-size='11' fill='white'%3EIG%3C/text%3E%3C/svg%3E">
 </head>
@@ -537,7 +552,7 @@ footer > p { margin: 0; }
                   </button>
                   <div class="portfolio-carousel-status" role="status" aria-live="polite" aria-atomic="true">
                     <span class="portfolio-carousel-title" data-i18n="portfolioMapleProject">Japanese maple pruning</span>
-                    <span class="portfolio-carousel-count">1 / 15</span>
+                    <span class="portfolio-carousel-count">1 / 16</span>
                   </div>
                   <button class="portfolio-carousel-button" type="button" data-carousel-step="1" aria-controls="portfolio-comparison-slides">
                     <span aria-hidden="true">›</span><span class="sr-only" data-i18n="portfolioNext">Next project</span>
@@ -739,6 +754,23 @@ footer > p { margin: 0; }
                     </figure>
                   </div>
                 </div>
+                <div class="portfolio-comparison-slide" data-project-key="portfolioVideoProject">
+                  <h4 class="portfolio-project-name" data-i18n="portfolioVideoProject">Garden transformation — video</h4>
+                  <div class="portfolio-photo-grid portfolio-comparison-grid portfolio-video-grid">
+                    <figure class="portfolio-figure">
+                      <video controls playsinline preload="none" width="478" height="850" src="portfolio/garden-video-before.mp4" poster="portfolio/garden-video-before-poster.webp" aria-label="Before video" data-i18n-label="portfolioVideoBefore">
+                        <a href="portfolio/garden-video-before.mp4" data-i18n="portfolioVideoBefore">Before video</a>
+                      </video>
+                      <figcaption data-i18n="portfolioBefore">Before</figcaption>
+                    </figure>
+                    <figure class="portfolio-figure">
+                      <video controls playsinline preload="none" width="478" height="850" src="portfolio/garden-video-after.mp4" poster="portfolio/garden-video-after-poster.webp" aria-label="After video" data-i18n-label="portfolioVideoAfter">
+                        <a href="portfolio/garden-video-after.mp4" data-i18n="portfolioVideoAfter">After video</a>
+                      </video>
+                      <figcaption data-i18n="portfolioAfter">After</figcaption>
+                    </figure>
+                  </div>
+                </div>
                 </div>
               </div>
             </section>
@@ -904,6 +936,9 @@ const translations = {
     "portfolioFrontGardenBeforeAlt": "Jardín delantero antes de la renovación, con suelo irregular y arbustos",
     "portfolioFrontGardenAfterAlt": "Jardín delantero después de la renovación, con mantillo fresco y arbustos bien delineados",
     "portfolioSideGardenProject": "Renovación del jardín lateral",
+    "portfolioVideoProject": "Transformación del jardín — video",
+    "portfolioVideoBefore": "Video de antes",
+    "portfolioVideoAfter": "Video de después",
     "portfolioSideGardenBeforeAlt": "Jardín lateral cercado antes de la renovación, con suelo descubierto y ramas de hoja perenne bajas",
     "portfolioSideGardenAfterAlt": "Jardín lateral después de la renovación, con mantillo fresco, un seto definido y más espacio abierto bajo el árbol",
     "portfolioBackyardProject": "Renovación de patio",
@@ -1082,6 +1117,9 @@ const translations = {
     "portfolioFrontGardenBeforeAlt": "Front garden before renewal with uneven ground and shrubs",
     "portfolioFrontGardenAfterAlt": "Front garden after renewal with fresh mulch and neatly shaped shrubs",
     "portfolioSideGardenProject": "Side garden renewal",
+    "portfolioVideoProject": "Garden transformation — video",
+    "portfolioVideoBefore": "Before video",
+    "portfolioVideoAfter": "After video",
     "portfolioSideGardenBeforeAlt": "Fenced side garden before renewal with bare ground and overhanging evergreen branches",
     "portfolioSideGardenAfterAlt": "Side garden after renewal with fresh mulch, a shaped hedge and more open space beneath the tree",
     "portfolioBackyardProject": "Backyard renovation",
@@ -1179,6 +1217,7 @@ function setLanguage(lang){
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(translations[lang][el.dataset.i18n])el.textContent=t(el.dataset.i18n);});
  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{if(translations[lang][el.dataset.i18nAlt])el.alt=t(el.dataset.i18nAlt);});
+ document.querySelectorAll('[data-i18n-label]').forEach(el=>{if(translations[lang][el.dataset.i18nLabel])el.setAttribute('aria-label',t(el.dataset.i18nLabel));});
  document.querySelectorAll('.lang-button').forEach(button=>{const active=button.dataset.lang===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  document.querySelectorAll('[data-error-key]').forEach(el=>el.textContent=t(el.dataset.errorKey));
  updateInquiryUI();
@@ -1186,7 +1225,7 @@ function setLanguage(lang){
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
 }
-// Each carousel owns its own index. A comparison slide holds both photographs.
+// Each carousel owns its own index. A comparison slide holds both media items.
 function initPortfolioCarousel(carousel){
  const slides=Array.from(carousel.querySelectorAll('[data-project-key]'));
  if(slides.length<2)return;
@@ -1211,7 +1250,11 @@ function initPortfolioCarousel(carousel){
  }
  function show(next){
   index=(next+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{slide.hidden=i!==index;});
+  slides.forEach((slide,i)=>{
+   const hide=i!==index;
+   if(hide)slide.querySelectorAll('video').forEach(video=>{if(!video.paused)video.pause();});
+   slide.hidden=hide;
+  });
   title.dataset.i18n=slides[index].dataset.projectKey;
   title.textContent=t(title.dataset.i18n);
   count.textContent=(index+1)+' / '+slides.length;
@@ -1222,6 +1265,7 @@ function initPortfolioCarousel(carousel){
  });
  carousel.addEventListener('keydown',event=>{
   if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.target.closest&&event.target.closest('video'))return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
    event.preventDefault();show(index+(event.key==='ArrowLeft'?-1:1));
   }
@@ -1229,6 +1273,7 @@ function initPortfolioCarousel(carousel){
  const viewport=carousel.querySelector('.portfolio-carousel-slides');
  let touch=null;
  viewport.addEventListener('touchstart',event=>{
+  if(event.target.closest&&event.target.closest('video')){touch=null;return;}
   touch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
  },{passive:true});
  viewport.addEventListener('touchmove',event=>{if(event.touches.length!==1)touch=null;},{passive:true});

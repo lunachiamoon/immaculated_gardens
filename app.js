@@ -100,6 +100,9 @@ const translations = {
     "portfolioFrontGardenBeforeAlt": "Jardín delantero antes de la renovación, con suelo irregular y arbustos",
     "portfolioFrontGardenAfterAlt": "Jardín delantero después de la renovación, con mantillo fresco y arbustos bien delineados",
     "portfolioSideGardenProject": "Renovación del jardín lateral",
+    "portfolioVideoProject": "Transformación del jardín — video",
+    "portfolioVideoBefore": "Video de antes",
+    "portfolioVideoAfter": "Video de después",
     "portfolioSideGardenBeforeAlt": "Jardín lateral cercado antes de la renovación, con suelo descubierto y ramas de hoja perenne bajas",
     "portfolioSideGardenAfterAlt": "Jardín lateral después de la renovación, con mantillo fresco, un seto definido y más espacio abierto bajo el árbol",
     "portfolioBackyardProject": "Renovación de patio",
@@ -278,6 +281,9 @@ const translations = {
     "portfolioFrontGardenBeforeAlt": "Front garden before renewal with uneven ground and shrubs",
     "portfolioFrontGardenAfterAlt": "Front garden after renewal with fresh mulch and neatly shaped shrubs",
     "portfolioSideGardenProject": "Side garden renewal",
+    "portfolioVideoProject": "Garden transformation — video",
+    "portfolioVideoBefore": "Before video",
+    "portfolioVideoAfter": "After video",
     "portfolioSideGardenBeforeAlt": "Fenced side garden before renewal with bare ground and overhanging evergreen branches",
     "portfolioSideGardenAfterAlt": "Side garden after renewal with fresh mulch, a shaped hedge and more open space beneath the tree",
     "portfolioBackyardProject": "Backyard renovation",
@@ -375,6 +381,7 @@ function setLanguage(lang){
  document.querySelectorAll('[data-i18n]').forEach(el=>{if(translations[lang][el.dataset.i18n])el.textContent=t(el.dataset.i18n);});
  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=t(el.dataset.i18nPlaceholder));
  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{if(translations[lang][el.dataset.i18nAlt])el.alt=t(el.dataset.i18nAlt);});
+ document.querySelectorAll('[data-i18n-label]').forEach(el=>{if(translations[lang][el.dataset.i18nLabel])el.setAttribute('aria-label',t(el.dataset.i18nLabel));});
  document.querySelectorAll('.lang-button').forEach(button=>{const active=button.dataset.lang===lang;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
  document.querySelectorAll('[data-error-key]').forEach(el=>el.textContent=t(el.dataset.errorKey));
  updateInquiryUI();
@@ -382,7 +389,7 @@ function setLanguage(lang){
  document.title=lang==='es'?'Immaculate Gardens — Arte de Jardines':'Immaculate Gardens — Garden Artistry';
  document.querySelector('.garden-image').alt=lang==='en'?'Illustrative garden study with stone, moss, and a quiet pathway':'Estudio ilustrativo de jardín con piedras, musgo y un sendero tranquilo';
 }
-// Each carousel owns its own index. A comparison slide holds both photographs.
+// Each carousel owns its own index. A comparison slide holds both media items.
 function initPortfolioCarousel(carousel){
  const slides=Array.from(carousel.querySelectorAll('[data-project-key]'));
  if(slides.length<2)return;
@@ -407,7 +414,11 @@ function initPortfolioCarousel(carousel){
  }
  function show(next){
   index=(next+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{slide.hidden=i!==index;});
+  slides.forEach((slide,i)=>{
+   const hide=i!==index;
+   if(hide)slide.querySelectorAll('video').forEach(video=>{if(!video.paused)video.pause();});
+   slide.hidden=hide;
+  });
   title.dataset.i18n=slides[index].dataset.projectKey;
   title.textContent=t(title.dataset.i18n);
   count.textContent=(index+1)+' / '+slides.length;
@@ -418,6 +429,7 @@ function initPortfolioCarousel(carousel){
  });
  carousel.addEventListener('keydown',event=>{
   if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  if(event.target.closest&&event.target.closest('video'))return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
    event.preventDefault();show(index+(event.key==='ArrowLeft'?-1:1));
   }
@@ -425,6 +437,7 @@ function initPortfolioCarousel(carousel){
  const viewport=carousel.querySelector('.portfolio-carousel-slides');
  let touch=null;
  viewport.addEventListener('touchstart',event=>{
+  if(event.target.closest&&event.target.closest('video')){touch=null;return;}
   touch=event.touches.length===1?{x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
  },{passive:true});
  viewport.addEventListener('touchmove',event=>{if(event.touches.length!==1)touch=null;},{passive:true});

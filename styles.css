@@ -406,3 +406,18 @@ footer > p { margin: 0; }
 }
 .artist-rotation-toggle:hover { color: var(--ink); background: var(--paper); }
 .portfolio-comparison-wide .portfolio-figure img { aspect-ratio: 1600 / 737; }
+
+/* Video comparisons use the original portrait framing and native playback controls. */
+.portfolio-video-grid .portfolio-figure video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 478 / 850;
+  object-fit: contain;
+  background: var(--ink);
+  border-radius: var(--radius-md);
+  touch-action: auto;
+}
+@media (max-width: 480px) {
+  .portfolio-video-grid .portfolio-figure video { border-radius: .65rem; }
+}

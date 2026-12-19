@@ -14,7 +14,7 @@ output.mkdir(exist_ok=True)
 portable = html
 image_assets = {'garden-study.webp': 'image/webp', 'saul-urias.webp': 'image/webp'}
 portfolio_types = {'.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
-                   '.webp': 'image/webp', '.avif': 'image/avif'}
+                   '.webp': 'image/webp', '.avif': 'image/avif', '.mp4': 'video/mp4'}
 for path in sorted((root / 'portfolio').glob('*')):
     if path.is_file() and path.suffix.lower() in portfolio_types:
         image_assets[path.relative_to(root).as_posix()] = portfolio_types[path.suffix.lower()]
@@ -23,6 +23,7 @@ for image_name, mime in image_assets.items():
     destination.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / image_name, destination)
     image = base64.b64encode((root / image_name).read_bytes()).decode('ascii')
-    portable = portable.replace(f'src="{image_name}"', f'src="data:{mime};base64,' + image + '"')
+    for attribute in ('src', 'poster', 'href') if mime == 'video/mp4' else ('src', 'poster'):
+        portable = portable.replace(f'{attribute}="{image_name}"', f'{attribute}="data:{mime};base64,' + image + '"')
 (root / 'immaculate-gardens-saul.html').write_text(portable)
 print('Built dist/ and immaculate-gardens-saul.html')
