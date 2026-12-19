@@ -9,3 +9,10 @@ Production baseline: `30b363acf2fedcb7c7b18d08c74e574adeffcbfc` (v2.0 baseline, 
 - Preview URLs are public by default; configure Cloudflare Access before putting unpublished or sensitive content on staging. Use the actual Preview URL in the dashboard; do not use production routes to test.
 - Verify bilingual navigation, mobile layout, carousels, before/after order, media loading and muted video, contact UI and absence of real inquiry submission. Check the production site remains unchanged.
 - Record the approved commit for each release and retain the previous production commit for rollback. Confirm Cloudflare's active deployment before declaring a release successful.
+
+## First preview acceptance checks
+
+- Confirm Cloudflare shows a successful build for `staging` using the Preview command, not the production deploy command.
+- Open the branch Preview URL and confirm the current workshop captions and gallery appear; verify `/api/inquiry-config` does not enable sending on the Preview hostname.
+- Confirm the preview is excluded from search indexing and sign-in is enforced before sharing any draft material. Do not share or test with real client information until these checks pass.
+- Confirm `main` still points to the baseline commit above and that the production website remains available.
